@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4:3 Aralıklı Oruç: Animasyonlu Özet | NS Articles</title>
+<meta name="description" content="Haftada 3 gün az, 4 gün normal yemek. 4:3 aralıklı orucun ve 12 aylık çalışmanın animasyonlu özeti.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NS Articles">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="4:3 Aralıklı Oruç: Animasyonlu Özet">
+<meta property="og:description" content="Haftada 3 gün az, 4 gün normal yemek. 4:3 aralıklı orucun ve 12 aylık çalışmanın animasyonlu özeti.">
+<meta property="og:url" content="https://menesdurmushw.github.io/NSArticles/short-reads/guide-intermittent-4-3-video.html">
+<meta property="og:image" content="https://menesdurmushw.github.io/NSArticles/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NS Articles">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/qrcode.js" defer></script>
+<script src="../assets/js/share.js" defer></script>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --body: 'Source Sans 3', 'DM Sans', -apple-system, sans-serif;
+    --warn: #a63a28;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  [data-theme="dark"] { --warn: #e8806c; }
+
+  body { font-family: var(--body); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- Page ---------- */
+  .page { max-width: 1120px; margin: 0 auto; padding: 76px 16px 0; }
+  .page-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; margin-bottom: 14px; }
+  .page-head h1 { font: 600 clamp(21px, 2.6vw, 27px)/1.2 var(--serif); margin: 0; color: var(--text); }
+  .page-head .eyebrow { font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--accent); margin: 0 0 4px; }
+  .page-head a { font-size: 15px; color: var(--accent); text-decoration: none; font-weight: 600; }
+  .page-head a:hover { text-decoration: underline; }
+
+  .player { position: relative; margin: 0 auto; width: min(100%, calc((100vh - 190px) * 16 / 9)); width: min(100%, calc((100dvh - 190px) * 16 / 9)); min-width: min(100%, 320px); aspect-ratio: 16 / 9; }
+  @media (max-aspect-ratio: 1/1) {
+    .player { width: min(100%, calc((100vh - 170px) * 9 / 16)); width: min(100%, calc((100dvh - 170px) * 9 / 16)); aspect-ratio: 9 / 16; }
+  }
+  .player:fullscreen, .player:-webkit-full-screen { width: 100vw; height: 100vh; aspect-ratio: auto; background: #000; display: grid; place-items: center; }
+  .player:fullscreen .stage { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; border-radius: 0; border: 0; }
+  @media (max-aspect-ratio: 1/1) {
+    .player:fullscreen .stage { width: min(100vw, calc(100vh * 9 / 16)); aspect-ratio: 9 / 16; }
+  }
+
+  /* ---------- Stage ---------- */
+  .stage {
+    position: relative; width: 100%; height: 100%; overflow: hidden;
+    container-type: size; container-name: stage;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 18px 50px -28px rgba(40, 28, 12, 0.35);
+    --side: 7cqw; --top: 13cqmin; --bot: calc(74px + 12cqmin);
+    user-select: none; -webkit-user-select: none;
+  }
+  .stage .scene, .stage .scene * { user-select: text; -webkit-user-select: text; }
+  .amb { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .amb i { position: absolute; width: 80cqmin; height: 80cqmin; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 17%, transparent), transparent 66%); animation: drift 26s ease-in-out infinite alternate; }
+  .amb i:nth-child(1) { left: -20cqmin; top: -30cqmin; }
+  .amb i:nth-child(2) { right: -26cqmin; bottom: -34cqmin; animation-duration: 34s; animation-direction: alternate-reverse; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 11%, transparent), transparent 66%); }
+  @keyframes drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(9cqmin, 6cqmin, 0); } }
+
+  .chap { position: absolute; left: var(--side); right: var(--side); top: 4.6cqmin; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: max(12.5px, 2.5cqmin); color: var(--text-dim); letter-spacing: 0.04em; pointer-events: none; }
+  .chap-l { display: flex; align-items: baseline; gap: 0.9em; }
+  .chap-n { font-family: var(--serif); color: var(--accent); font-size: 1.35em; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .chap-t { text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; font-size: 0.92em; }
+  .chap-r { font-family: var(--serif); letter-spacing: 0; opacity: 0.9; }
+
+  /* ---------- Scenes ---------- */
+  .scenes { position: absolute; inset: 0; }
+  .scene { position: absolute; inset: var(--top) var(--side) var(--bot) var(--side); display: flex; flex-direction: column; justify-content: center; pointer-events: none; font-size: max(15px, 3.3cqmin); line-height: 1.4; color: var(--text); }
+  .scene[hidden] { display: none; }
+  .scene a, .scene button { pointer-events: auto; }
+  .stack { display: flex; flex-direction: column; gap: 2.4cqmin; align-items: flex-start; min-width: 0; }
+  .stack.center { align-items: center; text-align: center; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6cqmin; align-items: center; }
+  .scene .full { width: 100%; }
+
+  /* reveal primitive: items with data-at appear when the scene step reaches them */
+  [data-at] { opacity: 0; transform: translateY(2.2cqmin); transition: opacity 0.55s ease, transform 0.75s var(--ease-out); }
+  [data-at].in { opacity: 1; transform: none; transition-delay: calc(var(--base, 0s) + var(--d, 0) * 90ms); }
+  .entering { --base: 0.24s; }
+  .noanim, .noanim * { transition: none !important; }
+  [data-at].flip-live { opacity: 1 !important; transform: none; transition: none; visibility: visible !important; }
+  .grow-y[data-at] { opacity: 1; transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.9s var(--ease-out); }
+  .grow-y[data-at].in { transform: scaleY(1); }
+  .grow-x[data-at] { opacity: 1; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.1s var(--ease-out); }
+  .grow-x[data-at].in { transform: scaleX(1); }
+
+  .eyebrow { font-size: max(12.5px, 2.5cqmin); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--accent); margin: 0; }
+  .kicker { margin: 0; display: flex; align-items: center; gap: 1.6cqmin; font-size: max(13px, 2.8cqmin); color: var(--text-dim); font-weight: 600; letter-spacing: 0.04em; }
+  .kicker em { font-style: normal; }
+  .title-xl { font-family: var(--serif); font-weight: 700; font-size: 13.5cqmin; line-height: 1.04; letter-spacing: -0.02em; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.28em; }
+  .title-xl .w { display: inline-block; }
+  .title-xl .acc { color: var(--accent); }
+  .lede { margin: 0; font-size: max(16px, 3.6cqmin); color: #4A443C; max-width: 28em; }
+  [data-theme="dark"] .lede { color: #c2bfb8; }
+  .h-lg { font-family: var(--serif); font-weight: 700; font-size: 7.6cqmin; line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+  .h-md { font-family: var(--serif); font-weight: 600; font-size: 5.4cqmin; line-height: 1.15; margin: 0; }
+  .note { margin: 0; color: #4A443C; max-width: 30em; }
+  [data-theme="dark"] .note { color: #c2bfb8; }
+  .note strong { color: var(--text); }
+  .chip { display: inline-block; font-family: var(--serif); font-weight: 700; font-size: max(14px, 3.1cqmin); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 99px; padding: 0.15em 0.7em; line-height: 1.3; }
+  .pct20 { display: inline-block; font-family: var(--serif); font-weight: 700; color: var(--accent); line-height: 1; }
+  .big20 { display: inline-block; font-family: var(--serif); font-weight: 700; font-size: 25cqmin; line-height: 0.95; color: var(--accent); letter-spacing: -0.03em; }
+  .cap { margin: 0; font-size: max(15px, 3.4cqmin); color: #4A443C; }
+  [data-theme="dark"] .cap { color: #c2bfb8; }
+  .kcal { margin: 0; font-size: max(15px, 3.3cqmin); color: #4A443C; max-width: 26em; }
+  [data-theme="dark"] .kcal { color: #c2bfb8; }
+  .kcal strong { color: var(--text); font-variant-numeric: tabular-nums; }
+
+  /* S2 week chips */
+  .week { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6cqmin; }
+  .day { border: 1.5px solid var(--divider); border-radius: 1.4cqmin; padding: 1.6cqmin 0.4cqmin 1.4cqmin; text-align: center; background: var(--surface); }
+  .day b { display: block; font-size: max(14px, 3cqmin); font-weight: 700; }
+  .day i { display: block; font-style: normal; font-size: max(12.5px, 2.4cqmin); color: var(--text-dim); margin-top: 0.3em; }
+  .day.r { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .day.r i { color: var(--bg); }
+  .legend { margin: 0; display: flex; gap: 3cqmin; flex-wrap: wrap; font-size: max(13px, 2.6cqmin); color: var(--text-dim); }
+  .legend span { display: inline-flex; align-items: center; gap: 0.7em; }
+  .legend i { width: 1.1em; height: 1.1em; border-radius: 0.25em; border: 1.5px solid var(--accent); display: inline-block; }
+  .legend i.f { background: var(--accent); }
+
+  /* S3 chart */
+  .wk { display: flex; flex-direction: column; gap: 2.2cqmin; width: 100%; --bh: 15cqh; }
+  .wk-row, .wk-days { display: grid; grid-template-columns: minmax(0, 0.24fr) minmax(0, 1fr) minmax(0, 0.2fr); gap: 3cqmin; align-items: center; }
+  .wk-cols { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.2cqmin; }
+  .wk-days .wk-cols span { text-align: center; font-size: max(12.5px, 2.5cqmin); font-weight: 600; color: var(--text-dim); }
+  .wk-name { display: flex; flex-direction: column; gap: 0.2em; }
+  .wk-name strong { font-family: var(--serif); font-size: 5.2cqmin; line-height: 1; }
+  .wk-name span { font-size: max(12.5px, 2.5cqmin); color: var(--text-dim); line-height: 1.25; }
+  .wk-name b { color: var(--accent); font-family: var(--serif); font-size: 1.15em; }
+  .wk-name i { font-style: normal; display: inline-block; }
+  .wk-name strong { display: block; }
+  .box { position: relative; height: var(--bh); border-radius: 0.9cqmin; overflow: hidden; background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--text-dim) 30%, transparent) 5px 6.5px); }
+  .box.full { background: none; }
+  .box:not(.full)::after { content: ""; position: absolute; inset: 0; border: 1.5px dashed var(--text-dim); border-radius: inherit; pointer-events: none; }
+  .fill { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--p) * 100%); background: var(--accent); border-radius: 0.6cqmin; transition-delay: calc(var(--d, 0) * 70ms); }
+  .wk-sum { font-size: max(12.5px, 2.6cqmin); color: #4A443C; line-height: 1.25; }
+  [data-theme="dark"] .wk-sum { color: #c2bfb8; }
+  .wk-sum strong { color: var(--text); font-variant-numeric: tabular-nums; }
+  .wk-eq { text-align: center; font-family: var(--serif); font-weight: 600; font-size: 4.6cqmin; color: var(--accent); }
+  .wk-eq small { display: block; font-family: var(--body); font-size: max(13px, 2.6cqmin); font-weight: 400; color: #4A443C; margin-top: 0.2em; }
+  [data-theme="dark"] .wk-eq small { color: #c2bfb8; }
+
+  /* S4 evidence */
+  .facts { margin: 0; font-size: max(16px, 4cqmin); color: #4A443C; }
+  [data-theme="dark"] .facts { color: #c2bfb8; }
+  .facts strong { font-family: var(--serif); font-size: 2.4em; color: var(--text); line-height: 1; font-variant-numeric: tabular-nums; }
+  .bars { display: flex; flex-direction: column; gap: 3.2cqmin; width: 100%; }
+  .bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.6cqmin 2cqmin; align-items: center; }
+  .bar-lab { grid-column: 1 / -1; font-size: max(13px, 2.8cqmin); font-weight: 600; color: var(--text-dim); }
+  .bar-track { height: 6.2cqmin; position: relative; }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 0.8cqmin 0.8cqmin 0; width: calc(var(--p) * 100%); }
+  .bar.a { background: var(--accent); }
+  .bar.b { background: var(--surface); border: 1.5px solid var(--text-dim); border-left: 0; }
+  .bar-val { font-family: var(--serif); font-size: 6.4cqmin; font-weight: 700; line-height: 1; min-width: 2.4em; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-flex; align-items: baseline; gap: 0.5em; border: 1.5px solid var(--accent); color: var(--accent); border-radius: 99px; padding: 0.35em 1em; font-weight: 600; font-size: max(15px, 3.3cqmin); }
+  .pill strong { font-family: var(--serif); font-size: 1.25em; font-variant-numeric: tabular-nums; }
+
+  /* S5 */
+  .vs { display: flex; flex-direction: column; gap: 1.2cqmin; }
+  .vs-a, .vs-b { font-family: var(--serif); font-weight: 700; font-size: 9.2cqmin; line-height: 1.1; }
+  .vs-a { color: var(--text-dim); display: inline-block; position: relative; align-self: flex-start; }
+  .vs-a::after { content: ""; position: absolute; left: -2%; right: -2%; top: 56%; height: 0.09em; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.7s var(--ease-out); }
+  .vs-a.in::after { transform: scaleX(1); transition-delay: 0.9s; }
+  .vs-b { color: var(--accent); }
+  .tracks { display: flex; flex-direction: column; gap: 3cqmin; width: 100%; }
+  .track-lab { font-size: max(13px, 2.8cqmin); font-weight: 600; color: var(--text-dim); margin: 0 0 0.6cqmin; }
+  .track { position: relative; height: 4.6cqmin; background: var(--surface); border-radius: 1cqmin; }
+  .track .tf { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p) * 100%); border-radius: 1cqmin 0.4cqmin 0.4cqmin 1cqmin; background: var(--accent); }
+  .track .tf.o { background: var(--bg); border: 1.5px solid var(--text-dim); border-right-width: 1.5px; }
+  .track .goal { position: absolute; top: -1.2cqmin; bottom: -1.2cqmin; left: 100%; border-left: 2px dashed var(--text-dim); }
+  .track-wrap { padding-right: 0; position: relative; margin-right: 2px; }
+  .tag { font-size: max(12.5px, 2.4cqmin); color: var(--text-dim); margin: 0; }
+
+  /* S6 */
+  .huge { font-family: var(--serif); font-weight: 700; font-size: 24cqmin; line-height: 0.95; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .eq { display: flex; align-items: center; gap: 2cqmin; flex-wrap: wrap; }
+  .eq .box2 { border: 1.5px solid var(--divider); background: var(--surface); border-radius: 1.4cqmin; padding: 1.8cqmin 2.2cqmin; font-weight: 600; font-size: max(14px, 3cqmin); }
+  .eq .sign { font-family: var(--serif); font-weight: 700; font-size: 8cqmin; color: var(--accent); line-height: 1; }
+  .statement { font-family: var(--serif); font-weight: 600; font-size: 5.2cqmin; line-height: 1.22; margin: 0; }
+  .statement em { color: var(--accent); font-style: normal; }
+
+  /* S7 */
+  .warn-h { color: var(--warn); }
+  .xlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2cqmin; width: 100%; max-width: 32em; }
+  .xlist li { display: grid; grid-template-columns: auto 1fr; gap: 2cqmin; align-items: center; border: 1.5px solid var(--divider); border-left: 0.9cqmin solid var(--warn); border-radius: 1.2cqmin; background: var(--surface); padding: 1.9cqmin 2.4cqmin; font-weight: 600; font-size: max(15px, 3.3cqmin); }
+  .xlist li span { font-family: var(--serif); color: var(--warn); font-size: 1.2em; font-variant-numeric: tabular-nums; }
+  .doc { margin: 0; padding: 1.8cqmin 2.4cqmin; border-radius: 1.2cqmin; border: 1.5px solid var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 10%, transparent); max-width: 32em; font-size: max(15px, 3.3cqmin); }
+
+  /* S8 */
+  .actions { display: flex; flex-wrap: wrap; gap: 1.8cqmin; justify-content: center; margin-top: 1.4cqmin; }
+  .btn { display: inline-flex; align-items: center; gap: 0.6em; font: 600 max(15px, 3.1cqmin)/1 var(--body); padding: 1.8cqmin 3.2cqmin; min-height: 44px; border-radius: 99px; border: 1.5px solid var(--accent); text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn:hover { filter: brightness(1.06); }
+  .btn.ghost:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .btn svg { width: 1.1em; height: 1.1em; }
+  .closing-3 { font-family: var(--serif); font-weight: 700; font-size: 8.4cqmin; line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+  .closing-3 em { font-style: normal; color: var(--accent); }
+
+  /* ---------- Subtitles ---------- */
+  .subs { position: absolute; left: 50%; bottom: 62px; width: min(88%, 780px); transform: translateX(-50%); text-align: center; pointer-events: none; transition: transform 0.4s var(--ease-out), opacity 0.3s; z-index: 5; }
+  .player.ui-idle .subs { transform: translate(-50%, 46px); }
+  .player.cc-off .subs { opacity: 0; }
+  .subs p { margin: 0; display: inline-block; padding: 0.5em 0.95em; border-radius: 10px; background: color-mix(in srgb, var(--bg) 90%, transparent); border: 1px solid var(--border); font-size: clamp(15px, 3.3cqmin, 26px); line-height: 1.35; font-weight: 600; text-align: center; }
+  .sw { color: var(--text-dim); transition: color 0.25s; }
+  .sw.on { color: var(--text); }
+  @container stage (max-aspect-ratio: 1/1) {
+    .subs p { font-size: clamp(15px, 4.4cqmin, 22px); }
+    .two { grid-template-columns: minmax(0, 1fr); gap: 3.4cqmin; align-items: start; }
+    .title-xl { font-size: 15.5cqmin; }
+    .big20 { font-size: 24cqmin; }
+    .h-lg { font-size: 9.4cqmin; }
+    .wk { --bh: 11.5cqh; }
+    .wk-row, .wk-days { grid-template-columns: minmax(0, 1fr); gap: 1cqmin; }
+    .wk-days > :first-child, .wk-days > :last-child { display: none; }
+    .wk-name { flex-direction: row; align-items: baseline; gap: 1.2cqmin; flex-wrap: wrap; }
+    .wk-name strong { font-size: 6cqmin; }
+    .wk-eq { font-size: 6cqmin; }
+    .week { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1cqmin; }
+    .day i { display: none; }
+    .day b { font-size: max(12.5px, 3cqmin); }
+    .huge { font-size: 21cqmin; }
+    .vs-a, .vs-b { font-size: 11cqmin; }
+    .bar-val { font-size: 8cqmin; }
+    .statement { font-size: 6.2cqmin; }
+    .closing-3 { font-size: 9.4cqmin; }
+    .xlist li { padding: 1.6cqmin 2.4cqmin; }
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    .stage { --top: 15cqmin; --bot: calc(74px + 20cqmin); --side: 7.5cqw; }
+  }
+  .player.ui-idle.is-playing .stage { cursor: none; }
+
+  /* ---------- Poster / big play ---------- */
+  .bigplay-wrap { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2cqmin; background: color-mix(in srgb, var(--bg) 58%, transparent); transition: opacity 0.4s; }
+  .bigplay-wrap[hidden] { display: none; }
+  .bigplay { width: 18cqmin; height: 18cqmin; min-width: 72px; min-height: 72px; border-radius: 50%; border: 0; background: var(--accent); color: var(--bg); cursor: pointer; display: grid; place-items: center; box-shadow: 0 10px 34px -10px color-mix(in srgb, var(--accent) 70%, transparent); transition: transform 0.25s var(--ease-out); animation: pulse 2.6s ease-in-out infinite; }
+  .bigplay:hover { transform: scale(1.06); }
+  .bigplay svg { width: 40%; height: 40%; margin-left: 6%; }
+  .bigplay-cap { font-weight: 600; font-size: max(14px, 2.8cqmin); color: var(--text); letter-spacing: 0.04em; background: color-mix(in srgb, var(--bg) 85%, transparent); padding: 0.3em 0.9em; border-radius: 99px; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 10px 34px -10px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 0 0 color-mix(in srgb, var(--accent) 38%, transparent); } 60% { box-shadow: 0 10px 34px -10px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 0 16px transparent; } }
+
+  /* ---------- Controls ---------- */
+  .controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; padding: 22px 10px 8px; background: linear-gradient(to top, color-mix(in srgb, var(--bg) 94%, transparent) 40%, transparent); transition: opacity 0.3s, transform 0.4s var(--ease-out); font-size: 14px; }
+  .player.ui-idle .controls { opacity: 0; transform: translateY(12px); pointer-events: none; }
+  .prog { display: flex; gap: 3px; margin: 0 4px 2px; }
+  .seg { flex-grow: 1; flex-basis: 0; position: relative; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .seg::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--text-dim) 32%, transparent); transition: top 0.15s, height 0.15s; }
+  .seg:hover::before, .seg:focus-visible::before { top: 5px; height: 9px; }
+  .seg-fill { position: absolute; left: 0; right: 0; top: 7px; height: 5px; border-radius: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: top 0.15s, height 0.15s; }
+  .seg:hover .seg-fill, .seg:focus-visible .seg-fill { top: 5px; height: 9px; }
+  .seg:focus-visible, .cbtn:focus-visible, .bigplay:focus-visible, .btn:focus-visible, .page-head a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .crow { display: flex; align-items: center; gap: 2px; }
+  .cbtn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer; padding: 0; transition: background 0.15s, color 0.15s; }
+  .cbtn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+  .cbtn svg { width: 20px; height: 20px; }
+  .cbtn[aria-pressed="false"] { color: var(--text-dim); }
+  .cbtn[aria-pressed="false"] svg { opacity: 0.7; }
+  .time { font-variant-numeric: tabular-nums; color: var(--text-dim); margin: 0 8px; white-space: nowrap; font-size: 13.5px; font-weight: 600; }
+  .grow { flex: 1; }
+  .ic-pause { display: none; }
+  .is-playing .ic-play { display: none; }
+  .is-playing .ic-pause { display: block; }
+  .cbtn[hidden] { display: none; }
+
+  /* ---------- Below the player ---------- */
+  .below { max-width: 760px; margin: 28px auto 0; padding: 0 0 8px; color: var(--text); font-size: 17px; line-height: 1.6; }
+  .below details { border-top: 1px solid var(--divider); padding: 14px 0; }
+  .below summary { cursor: pointer; font-weight: 600; font-size: 17px; color: var(--text); }
+  .below summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .below h3 { font-family: var(--serif); font-size: 18px; margin: 18px 0 4px; color: var(--accent); }
+  .below p { margin: 0 0 8px; text-align: justify; }
+  .below .src { color: var(--text-dim); font-size: 15px; }
+  .below .src a { color: var(--accent); }
+  .below .back { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 600; text-decoration: none; }
+  .below .back:hover { text-decoration: underline; }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    [data-at], .grow-y[data-at], .grow-x[data-at] { transform: none !important; transition: opacity 0.2s ease !important; transition-delay: 0s !important; }
+    .grow-y[data-at], .grow-x[data-at] { opacity: 0; }
+    .grow-y[data-at].in, .grow-x[data-at].in { opacity: 1; }
+    .vs-a::after, .vs-a.in::after { transform: scaleX(1); transition: none; }
+    .amb i, .bigplay { animation: none; }
+    .subs, .controls { transition: opacity 0.2s; }
+  }
+</style>
+<script data-goatcounter="https://nsdurmus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+  <div class="grain"></div>
+  <a class="home-toggle" href="../index.html" aria-label="Ana sayfaya dön"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><text x="16" y="22.5" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="17" font-weight="500" letter-spacing="-0.3">NS</text></svg></a>
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Tema değiştir">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+  </button>
+  <button class="share-toggle" onclick="openShare()" aria-label="Bu sayfayı paylaş" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+  </button>
+
+  <main class="page">
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">Kısa Okuma · Animasyonlu özet</p>
+        <h1>4:3 Aralıklı Oruç</h1>
+      </div>
+      <a href="guide-intermittent-4-3.html">Rehberin tamamını oku</a>
+    </header>
+
+    <section class="player cc-on" id="player" aria-label="4:3 aralıklı oruç animasyonlu özeti">
+      <div class="stage" id="stage">
+        <div class="amb" aria-hidden="true"><i></i><i></i></div>
+        <div class="chap" aria-hidden="true"><span class="chap-l"><span class="chap-n" id="chapN">01</span><span class="chap-t" id="chapT">Açılış</span></span><span class="chap-r">NS Articles</span></div>
+
+        <div class="scenes" id="scenes">
+
+          <!-- 1 Açılış -->
+          <section class="scene" id="sc-intro" aria-label="Açılış" hidden>
+            <div class="stack center">
+              <p class="eyebrow" data-at="0">Kısa Okuma · Rehber</p>
+              <h2 class="title-xl"><span class="w" data-at="0" data-flip="b43" style="--d:1"><span class="acc">4:3</span></span><span class="w" data-at="0" style="--d:2">Aralıklı</span><span class="w" data-at="0" style="--d:3">Oruç</span></h2>
+              <p class="lede" data-at="1">Haftada <strong>3 gün</strong> çok az, <strong>4 gün</strong> normal yemek.</p>
+            </div>
+          </section>
+
+          <!-- 2 Nedir -->
+          <section class="scene" id="sc-what" aria-label="Nedir" hidden>
+            <div class="two">
+              <div class="stack">
+                <p class="kicker"><span class="chip" data-at="0" data-flip="b43">4:3</span><em data-at="0" style="--d:1">kısıtlama günü</em></p>
+                <div><span class="big20" data-at="0" data-flip="pct20">%20</span></div>
+                <p class="cap" data-at="0" style="--d:2">günlük enerji ihtiyacının payı</p>
+                <p class="kcal" data-at="1">2000 kcal ihtiyacı olan biri için yaklaşık <strong>400 kcal</strong>. Çoğu yetişkinde <strong>400 ile 600 kcal</strong> arası.</p>
+              </div>
+              <div class="stack">
+                <div class="week" role="img" aria-label="Haftanın günleri: salı, perşembe ve cumartesi kısıtlama günü, diğer dört gün normal.">
+                  <div class="day n" data-at="2" style="--d:0"><b>Pzt</b><i>normal</i></div>
+                  <div class="day r" data-at="2" style="--d:1"><b>Sal</b><i>%20</i></div>
+                  <div class="day n" data-at="2" style="--d:2"><b>Çar</b><i>normal</i></div>
+                  <div class="day r" data-at="2" style="--d:3"><b>Per</b><i>%20</i></div>
+                  <div class="day n" data-at="2" style="--d:4"><b>Cum</b><i>normal</i></div>
+                  <div class="day r" data-at="2" style="--d:5"><b>Cmt</b><i>%20</i></div>
+                  <div class="day n" data-at="2" style="--d:6"><b>Paz</b><i>normal</i></div>
+                </div>
+                <p class="legend" data-at="2" style="--d:7"><span><i class="f"></i>3 kısıtlama günü, ardışık değil</span><span><i></i>4 normal gün</span></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3 Hafta grafiği (satırlar JS ile kurulur) -->
+          <section class="scene" id="sc-week" aria-label="Haftanın dağılımı" hidden>
+            <div class="wk" id="wk"></div>
+          </section>
+
+          <!-- 4 Kanıt -->
+          <section class="scene" id="sc-proof" aria-label="Kanıt" hidden>
+            <div class="two">
+              <div class="stack">
+                <p class="kicker" data-at="0">Catenacci ve ark., 2025 · Annals of Internal Medicine</p>
+                <p class="facts" data-at="0" style="--d:1"><strong data-count data-to="165" data-dec="0">165</strong> kişi · <strong data-count data-to="12" data-dec="0">12</strong> ay</p>
+                <p class="note" data-at="1">İki gruba da <strong>aynı haftalık açık hedefi</strong> ve aynı destek verildi.</p>
+                <div class="pill" data-at="3">Fark <strong>2,89 kg</strong></div>
+              </div>
+              <div class="bars" role="img" aria-label="12 ayda kaybedilen vücut ağırlığı: 4:3 grubunda yüzde 7,6, her gün kalori kısıtlayan grupta yüzde 5,0.">
+                <div class="bar-row">
+                  <span class="bar-lab" data-at="2">4:3 grubu</span>
+                  <div class="bar-track"><div class="bar a grow-x" data-at="2" style="--p:0.95"></div></div>
+                  <strong class="bar-val" data-at="2" data-count data-to="7.6" data-dec="1" data-pre="%">%7,6</strong>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-lab" data-at="2" style="--d:2">Her gün kısıtlama</span>
+                  <div class="bar-track"><div class="bar b grow-x" data-at="2" style="--p:0.625;--d:2"></div></div>
+                  <strong class="bar-val" data-at="2" style="--d:2" data-count data-to="5.0" data-dec="1" data-pre="%">%5,0</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5 Neden -->
+          <section class="scene" id="sc-why" aria-label="Neden" hidden>
+            <div class="two">
+              <div class="stack">
+                <p class="kicker" data-at="0">Farkı ne açıklıyor?</p>
+                <div class="vs">
+                  <span class="vs-a" data-at="0" style="--d:1">Metabolizma</span>
+                  <span class="vs-b" data-at="0" style="--d:3">Uyum</span>
+                </div>
+              </div>
+              <div class="stack">
+                <div class="tracks" data-at="1" role="img" aria-label="Şematik çizim: iki grup da hedeflenen açığa ulaşamadı, 4:3 grubu hedefe daha çok yaklaştı.">
+                  <div>
+                    <p class="track-lab">4:3 grubu</p>
+                    <div class="track-wrap"><div class="track"><div class="tf grow-x" data-at="1" style="--p:0.8"></div><span class="goal"></span></div></div>
+                  </div>
+                  <div>
+                    <p class="track-lab">Her gün kısıtlama</p>
+                    <div class="track-wrap"><div class="track"><div class="tf o grow-x" data-at="1" style="--p:0.6;--d:2"></div><span class="goal"></span></div></div>
+                  </div>
+                </div>
+                <p class="tag" data-at="1" style="--d:3">Şematik çizim. Kesikli çizgi: hedeflenen açık.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6 Meta-analiz -->
+          <section class="scene" id="sc-meta" aria-label="Meta-analiz" hidden>
+            <div class="two">
+              <div class="stack">
+                <p class="kicker" data-at="0">Meta-analiz · Cioffi ve ark., 2018</p>
+                <div><span class="huge" data-at="0" data-count data-to="11" data-dec="0">11</span></div>
+                <p class="cap" data-at="0" style="--d:2">çalışma, 8 ile 24 hafta</p>
+              </div>
+              <div class="stack">
+                <div class="eq" data-at="1">
+                  <span class="box2">Aralıklı kısıtlama</span><span class="sign">=</span><span class="box2">Sürekli kısıtlama</span>
+                </div>
+                <p class="note" data-at="1" style="--d:2">kilo kaybında <strong>anlamlı fark yok</strong></p>
+                <p class="statement" data-at="2">4:3'ün metabolik bir sihri yok. Kilo, <em>haftalık kalori açığından</em> gider.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7 Dikkat -->
+          <section class="scene" id="sc-care" aria-label="Dikkat" hidden>
+            <div class="stack">
+              <h2 class="h-lg warn-h" data-at="0">Kimler uygulamamalı?</h2>
+              <ul class="xlist">
+                <li data-at="0" style="--d:1"><span>1</span>Hamile veya emziren kadınlar</li>
+                <li data-at="1"><span>2</span>18 yaş altı çocuklar ve ergenler</li>
+                <li data-at="1" style="--d:1"><span>3</span>Yeme bozukluğu geçmişi olanlar</li>
+                <li data-at="2"><span>4</span>Tip 1 diyabet veya insülin kullanan Tip 2 diyabet hastaları</li>
+              </ul>
+              <p class="doc" data-at="3">Ciddi kronik hastalığı olan, mutlaka <strong>önce doktoruna danışmalı</strong>.</p>
+            </div>
+          </section>
+
+          <!-- 8 Kapanış -->
+          <section class="scene" id="sc-end" aria-label="Kapanış" hidden>
+            <div class="stack center">
+              <p class="closing-3" data-at="0">Aynı açık, <em>iki farklı dağılım.</em></p>
+              <p class="lede" data-at="1">Uzun vadede işe yarayan, sürdürebildiğin düzen.</p>
+              <div class="actions" data-at="1" style="--d:2">
+                <a class="btn primary" href="guide-intermittent-4-3.html">Rehberin tamamını oku</a>
+                <button class="btn ghost" type="button" data-act="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Baştan izle</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="subs" id="subs" aria-hidden="true"><p id="subLine"></p></div>
+        <div class="sr-only" id="sr" aria-live="polite"></div>
+
+        <div class="bigplay-wrap" id="bigplayWrap">
+          <button class="bigplay" id="bigplay" type="button" aria-label="Özeti oynat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></button>
+          <span class="bigplay-cap" id="bigplayCap">Özeti oynat</span>
+        </div>
+
+        <div class="controls" id="controls">
+          <div class="prog" id="prog" role="group" aria-label="Sahneler"></div>
+          <div class="crow">
+            <button class="cbtn" id="bPrev" type="button" aria-label="Önceki sahne (sol ok)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5.5v13a.8.8 0 0 1-1.25.66l-9.4-6.5a.8.8 0 0 1 0-1.32l9.4-6.5A.8.8 0 0 1 20 5.5z"/></svg></button>
+            <button class="cbtn" id="bPlay" type="button" aria-label="Oynat (boşluk)"><svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg></button>
+            <button class="cbtn" id="bNext" type="button" aria-label="Sonraki sahne (sağ ok)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5.5v13a.8.8 0 0 0 1.25.66l9.4-6.5a.8.8 0 0 0 0-1.32l-9.4-6.5A.8.8 0 0 0 4 5.5z"/></svg></button>
+            <span class="time" id="time" aria-hidden="true">0:00 / 0:00</span>
+            <span class="grow"></span>
+            <button class="cbtn" id="bCc" type="button" aria-label="Altyazı (C)" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M8 12h3M8 15h6M14 12h2"/></svg></button>
+            <button class="cbtn" id="bRestart" type="button" aria-label="Baştan al (Home)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+            <button class="cbtn" id="bFs" type="button" aria-label="Tam ekran (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="below">
+      <details id="transcript">
+        <summary>Metin olarak oku</summary>
+        <div id="transcriptBody"></div>
+        <p class="src">Kaynaklar: Catenacci ve ark. (2025), <em>Annals of Internal Medicine</em>, <a href="guide-intermittent-4-3.html#ref-8">rehberdeki kaynak 8</a>. Cioffi ve ark. (2018), <em>Journal of Translational Medicine</em>, <a href="guide-intermittent-4-3.html#ref-9">rehberdeki kaynak 9</a>.</p>
+        <a class="back" href="guide-intermittent-4-3.html">Rehberin tamamını oku</a>
+      </details>
+    </div>
+  </main>
+
+  <a href="../index.html" class="home-logo"><span class="logo-text">NS Articles</span><span class="logo-author">by M. Enes Durmuş</span></a>
+
+<script>
+(function () {
+  'use strict';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* ---------------- Veri: sahneler ve anlatım satırları ----------------
+     Her satır: {text, ms, audio?}. audio verilirse süre ve senkron sesten gelir
+     (HTMLAudioElement.currentTime ana saat olur), yoksa ms kullanılır. */
+  function words(s) { return s.trim().split(/\s+/).length; }
+  function L(text, ms, audio) { return { text: text, ms: ms ? Math.round(ms * 0.8) : Math.max(2400, 500 + words(text) * 300), audio: audio || null }; }
+
+  var SCENES = [
+    { id: 'intro', title: 'Açılış', enter: 'cascade', exit: 'fade', lines: [
+      L('Haftada üç gün çok az, dört gün normal yemek.'),
+      L('Buna 4:3 aralıklı oruç deniyor. Araştırmalar ne gösteriyor, birlikte bakalım.')
+    ] },
+    { id: 'what', title: 'Nedir', enter: 'cascade', exit: 'slide', lines: [
+      L('Kısıtlama günlerinde ihtiyacının yalnızca yüzde 20\'sini yersin.'),
+      L('Günlük ihtiyacı 2000 kalori olan biri için bu yaklaşık 400 kalori. Çoğu yetişkinde 400 ile 600 arası.'),
+      L('Kalan dört gün normal beslenirsin. Kısıtlama günleri ardışık olmaz.')
+    ] },
+    { id: 'week', title: 'Hafta grafiği', enter: 'cascade', exit: 'slide', lines: [
+      L('Her kutu bir günün enerji ihtiyacı. Dolu kısım yediğin, kesikli kısım yemediğin miktar.', 5600),
+      L('4:3\'te normal günler tam dolu, kısıtlama günleri yalnızca yüzde 20.'),
+      L('Her gün kısıtlayanlarda ise her gün kutunun yaklaşık yüzde 66\'sı dolu.'),
+      L('Dağılım farklı ama haftalık toplam açık yaklaşık aynı. Üç kere yüzde 80, yedi kere yüzde 34.', 6000)
+    ] },
+    { id: 'proof', title: 'Kanıt', enter: 'cascade', exit: 'slide', lines: [
+      L('Bunu test eden en büyük çalışma, 165 kişiyle 12 ay sürdü.'),
+      L('İki gruba da aynı haftalık açık hedefi ve aynı destek verildi.'),
+      L('Sonunda 4:3 grubu kilosunun yüzde 7,6\'sını verdi, her gün kısıtlayan grup yüzde 5,0\'ını.', 5600),
+      L('Fark 2,89 kilo.', 3000)
+    ] },
+    { id: 'why', title: 'Neden', enter: 'cascade', exit: 'slide', lines: [
+      L('Araştırmacılar farkı metabolizmaya değil, uyuma bağlıyor.'),
+      L('İki grup da hedeflenen açığın altında kaldı, ama 4:3 grubu hedefe daha çok yaklaştı.', 5600)
+    ] },
+    { id: 'meta', title: 'Meta-analiz', enter: 'cascade', exit: 'slide', lines: [
+      L('Aralıklı ve sürekli kısıtlamayı karşılaştıran 11 çalışmayı bir araya getiren bir meta-analiz var.', 6000),
+      L('Kilo kaybında anlamlı bir fark bulmadı.', 3200),
+      L('Yani 4:3\'ün metabolik bir sihri yok. Kilo, haftalık kalori açığından gidiyor.', 5200)
+    ] },
+    { id: 'care', title: 'Dikkat', enter: 'cascade', exit: 'slide', lines: [
+      L('Herkese uygun değil. Hamile ve emziren kadınlar uygulamamalı.'),
+      L('18 yaş altındakiler ve yeme bozukluğu geçmişi olanlar da.'),
+      L('Tip 1 diyabeti olanlar ve insülin kullanan Tip 2 diyabet hastaları da.', 4800),
+      L('Ciddi bir kronik hastalığın varsa mutlaka önce doktoruna danış.')
+    ] },
+    { id: 'end', title: 'Kapanış', enter: 'cascade', exit: 'fade', lines: [
+      L('Aynı açık, iki farklı dağılım.', 3200),
+      L('Uzun vadede işe yarayan, sürdürebildiğin düzen.', 4200)
+    ] }
+  ];
+
+  /* ---------------- Grafik (sahne 3) ---------------- */
+  (function buildWeek() {
+    var DAYS = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+    var R = [0, 1, 0, 1, 0, 1, 0];
+    function boxes(kind) {
+      return DAYS.map(function (d, i) {
+        var p = kind === 'a' ? (R[i] ? 0.2 : 1) : 0.66;
+        var full = p === 1;
+        return '<div class="box' + (full ? ' full' : '') + '" data-at="0" style="--d:' + i + '"><i class="fill grow-y" data-at="' + (kind === 'a' ? 1 : 2) + '" style="--p:' + p + ';--d:' + i + '"></i></div>';
+      }).join('');
+    }
+    var days = DAYS.map(function (d, i) { return '<span>' + d + '</span>'; }).join('');
+    $('#wk').setAttribute('role', 'img');
+    $('#wk').setAttribute('aria-label', 'Hafta grafiği. Her kutu bir günün enerji ihtiyacı, dolu kısım yenen, kesikli kısım açık. 4:3: kısıtlama günlerinde yüzde 20 dolu, normal günlerde tam dolu. Her gün kısıtlama: her gün yüzde 66 dolu. Haftalık açık yaklaşık aynı.');
+    $('#wk').innerHTML =
+      '<div class="wk-days" data-at="0"><span></span><div class="wk-cols">' + days + '</div><span></span></div>' +
+      '<div class="wk-row"><div class="wk-name"><strong data-at="0">4:3</strong><span><i data-at="0">kısıtlama günü</i> <b class="pct20" data-at="0" data-flip="pct20">%20</b></span></div><div class="wk-cols">' + boxes('a') + '</div><div class="wk-sum" data-at="3"><strong>3 gün × %80</strong> açık</div></div>' +
+      '<div class="wk-row"><div class="wk-name"><strong data-at="0">Her gün</strong><span><i data-at="0">her gün <b>%66</b> dolu</i></span></div><div class="wk-cols">' + boxes('b') + '</div><div class="wk-sum" data-at="3" style="--d:1"><strong>7 gün × %34</strong> açık</div></div>' +
+      '<div class="wk-eq" data-at="3" style="--d:2">3 × %80 ≈ 7 × %34<small>Haftalık açık yaklaşık aynı</small></div>';
+  })();
+
+  /* ---------------- Zaman çizelgesi ---------------- */
+  var lines = [], total = 0;
+  function layout() {
+    var t = 0; lines.length = 0;
+    SCENES.forEach(function (s, si) {
+      s.index = si; s.start = t;
+      s.el = $('#sc-' + s.id);
+      s.lines.forEach(function (l, li) { l.sceneObj = s; l.i = li; l.idx = lines.length; l.start = t; t += l.ms; l.end = t; lines.push(l); });
+      s.end = t;
+    });
+    total = t;
+  }
+  layout();
+
+  /* ---------------- Durum ve öğeler ---------------- */
+  var player = $('#player'), stage = $('#stage');
+  var subLine = $('#subLine'), sr = $('#sr');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var T = 0, cur = -1, curScene = null, playing = false, started = false, ended = false, lastTs = 0, zTop = 1;
+  var counters = [];
+  var audio = new Audio(); audio.preload = 'auto';
+
+  function isLocal() {
+    var h = location.hostname;
+    return location.protocol === 'file:' || !h || h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0' ||
+      /^192\.168\./.test(h) || /^10\./.test(h) || /^172\.(1[6-9]|2\d|3[01])\./.test(h);
+  }
+  function track(name) {
+    if (isLocal()) return;
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, event: true });
+  }
+  function fmtTime(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function fmtNum(v, dec, pre) { return (pre || '') + v.toFixed(dec).replace('.', ','); }
+
+  /* ---------------- İlerleme çubuğu ---------------- */
+  var prog = $('#prog'), segs = [];
+  SCENES.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'seg';
+    b.setAttribute('aria-label', 'Sahne ' + (i + 1) + ': ' + s.title);
+    b.title = (i + 1) + '. ' + s.title;
+    b.innerHTML = '<span class="seg-fill"></span>';
+    b.addEventListener('click', function (e) {
+      var r = b.getBoundingClientRect();
+      var f = e.detail === 0 ? 0 : Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      seekTime(s.start + f * (s.end - s.start));
+    });
+    prog.appendChild(b); segs.push(b);
+  });
+  function sizeSegs() { SCENES.forEach(function (s, i) { segs[i].style.flexGrow = (s.end - s.start); }); }
+  sizeSegs();
+
+  /* ---------------- Adım (scene step) mantığı ---------------- */
+  function setStep(sc, step, instant, outer) {
+    var el = sc.el;
+    if (instant && !outer) el.classList.add('noanim');
+    $$('[data-at]', el).forEach(function (n) {
+      var at = +n.getAttribute('data-at');
+      var show = at <= step;
+      var was = n.classList.contains('in');
+      if (show && !was) { n.classList.add('in'); activateCounter(n, instant); }
+      else if (!show && was) { n.classList.remove('in'); resetCounter(n); }
+    });
+    if (instant && !outer) { void el.offsetWidth; el.classList.remove('noanim'); }
+  }
+  function activateCounter(n, instant) {
+    if (!n.hasAttribute('data-count')) return;
+    var c = { el: n, to: parseFloat(n.getAttribute('data-to')), dec: +n.getAttribute('data-dec') || 0, pre: n.getAttribute('data-pre') || '', start: T, dur: 1200 };
+    counters = counters.filter(function (x) { return x.el !== n; });
+    if (instant || reduce.matches || !playing) { n.textContent = fmtNum(c.to, c.dec, c.pre); return; }
+    n.textContent = fmtNum(0, c.dec, c.pre);
+    counters.push(c);
+  }
+  function resetCounter(n) {
+    if (!n.hasAttribute('data-count')) return;
+    counters = counters.filter(function (x) { return x.el !== n; });
+    n.textContent = fmtNum(parseFloat(n.getAttribute('data-to')), +n.getAttribute('data-dec') || 0, n.getAttribute('data-pre') || '');
+  }
+  function tickCounters() {
+    for (var i = counters.length - 1; i >= 0; i--) {
+      var c = counters[i], p = Math.min(1, Math.max(0, (T - c.start) / c.dur));
+      var e = 1 - Math.pow(1 - p, 3);
+      c.el.textContent = fmtNum(c.to * e, c.dec, c.pre);
+      if (p >= 1) counters.splice(i, 1);
+    }
+  }
+
+  function hideScene(sc) {
+    if (sc.exitAnim) { try { sc.exitAnim.cancel(); } catch (e) {} sc.exitAnim = null; }
+    sc.el.hidden = true;
+    sc.el.classList.add('noanim');
+    $$('[data-at].in', sc.el).forEach(function (n) { n.classList.remove('in'); resetCounter(n); });
+    $$('[data-flip]', sc.el).forEach(function (n) { n.style.visibility = ''; n.classList.remove('flip-live'); });
+    void sc.el.offsetWidth;
+    sc.el.classList.remove('noanim');
+  }
+
+  function enterScene(sc, step, opts) {
+    opts = opts || {};
+    var prev = curScene;
+    var animate = !opts.instant && !reduce.matches;
+    // FLIP: önceki sahnedeki paylaşılan öğelerin konumu
+    var from = {};
+    if (prev && prev !== sc && animate) {
+      $$('[data-flip]', prev.el).forEach(function (n) {
+        if (n.classList.contains('in') || n.classList.contains('flip-live')) from[n.getAttribute('data-flip')] = n.getBoundingClientRect();
+      });
+    }
+    // başka açık sahne varsa kapat
+    SCENES.forEach(function (s) { if (s !== sc && s !== prev && !s.el.hidden) hideScene(s); });
+    if (sc.el.hidden === false) hideScene(sc);
+
+    // çıkış
+    if (prev && prev !== sc) {
+      var po = prev;
+      $$('[data-flip]', po.el).forEach(function (n) {
+        var id = n.getAttribute('data-flip');
+        if (from[id] && sc.el.querySelector('[data-flip="' + id + '"]')) n.style.visibility = 'hidden';
+      });
+      if (animate) {
+        var kf = po.exit === 'slide'
+          ? [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-3%)' }]
+          : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-1.5%)' }];
+        po.exitAnim = po.el.animate(kf, { duration: 340, easing: 'ease-in', fill: 'forwards' });
+        po.exitAnim.onfinish = function () { if (po !== curScene) hideScene(po); };
+      } else { hideScene(po); }
+    }
+
+    curScene = sc;
+    var el = sc.el;
+    el.style.zIndex = ++zTop;
+    el.hidden = false;
+    el.classList.add('noanim');
+    for (var k = 0; k < step; k++) setStep(sc, k, true, true);
+    // geçiş sırasında bekleyen sayaçlar
+    el.classList.add('entering');
+    // FLIP hedefleri: görünür yap, konumu ölç
+    var flips = [];
+    if (animate) {
+      $$('[data-flip]', el).forEach(function (n) {
+        var id = n.getAttribute('data-flip');
+        if (from[id] && +n.getAttribute('data-at') <= step) { n.classList.add('flip-live'); flips.push([n, from[id]]); }
+      });
+    }
+    var rects = flips.map(function (f) { return f[0].getBoundingClientRect(); });
+    void el.offsetWidth;
+    el.classList.remove('noanim');
+    setStep(sc, step, opts.instant);
+    flips.forEach(function (f, i) {
+      var n = f[0], r0 = f[1], r1 = rects[i];
+      if (!r1.width) { n.classList.remove('flip-live'); return; }
+      var s = r0.width / r1.width;
+      var a = n.animate([
+        { transformOrigin: '0 0', transform: 'translate(' + (r0.left - r1.left) + 'px,' + (r0.top - r1.top) + 'px) scale(' + s + ')' },
+        { transformOrigin: '0 0', transform: 'none' }
+      ], { duration: 1000, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+      a.onfinish = a.oncancel = function () { n.classList.remove('flip-live'); };
+    });
+    setTimeout(function () { el.classList.remove('entering'); }, 1100);
+    setChapter(sc, !!prev && animate);
+  }
+
+  var chapN = $('#chapN'), chapT = $('#chapT');
+  function setChapter(sc, anim) {
+    var n = ('0' + (sc.index + 1)).slice(-2);
+    function apply() { chapN.textContent = n; chapT.textContent = sc.title; }
+    if (anim) {
+      var wrap = chapN.parentNode;
+      var a = wrap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+      a.onfinish = function () { apply(); var b = wrap.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 300 }); b.onfinish = function () { a.cancel(); }; };
+    } else apply();
+  }
+
+  /* ---------------- Altyazı ---------------- */
+  var litCount = -1, curWords = [];
+  function showSub(ln, instant) {
+    var ws = ln.text.split(' ');
+    subLine.innerHTML = ws.map(function (w) { return '<span class="sw">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>'; }).join(' ');
+    curWords = $$('.sw', subLine); litCount = -1;
+    sr.textContent = ln.text;
+    if (!instant && !reduce.matches) subLine.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
+    updateWords();
+  }
+  function updateWords() {
+    var ln = lines[cur]; if (!ln) return;
+    var n = curWords.length;
+    var span = Math.max(1, ln.ms - 900);
+    var lit = Math.min(n, Math.max(0, Math.floor(((T - ln.start - 250) / span) * n) + 1));
+    if (ended) lit = n;
+    if (lit !== litCount) { for (var i = 0; i < n; i++) curWords[i].classList.toggle('on', i < lit); litCount = lit; }
+  }
+
+  /* ---------------- Satıra geçiş ---------------- */
+  function goLine(idx, opts) {
+    opts = opts || {};
+    var ln = lines[idx], sc = ln.sceneObj;
+    if (sc !== curScene) enterScene(sc, ln.i, opts); else setStep(sc, ln.i, opts.instant);
+    cur = idx;
+    showSub(ln, opts.instant);
+    startAudio(ln);
+    updateProgress(true);
+  }
+
+  /* ---------------- Ses (ileride ElevenLabs): ana saat audio.currentTime olur ---------------- */
+  function startAudio(ln) {
+    if (!ln.audio) { try { audio.pause(); } catch (e) {} return; }
+    if (audio.getAttribute('data-src') !== ln.audio) { audio.src = ln.audio; audio.setAttribute('data-src', ln.audio); }
+    try { audio.currentTime = 0; } catch (e) {}
+    if (playing) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  audio.addEventListener('loadedmetadata', function () {
+    var ln = lines[cur];
+    if (!ln || !ln.audio || !isFinite(audio.duration)) return;
+    var off = T - ln.start;
+    ln.ms = Math.ceil(audio.duration * 1000) + 350;
+    layout(); sizeSegs(); T = ln.start + off;
+  });
+  audio.addEventListener('ended', function () { var ln = lines[cur]; if (ln && ln.audio) T = ln.end; });
+
+  /* ---------------- Saat ---------------- */
+  var lastSec = -1;
+  function updateProgress(force) {
+    SCENES.forEach(function (s, i) {
+      var p = Math.min(1, Math.max(0, (T - s.start) / (s.end - s.start)));
+      segs[i].firstChild.style.transform = 'scaleX(' + p + ')';
+    });
+    var sec = Math.floor(T / 1000);
+    if (force || sec !== lastSec) { lastSec = sec; $('#time').textContent = fmtTime(T) + ' / ' + fmtTime(total); }
+  }
+  function frame(ts) {
+    if (!playing) return;
+    var dt = Math.min(80, ts - lastTs); lastTs = ts;
+    var ln = lines[cur];
+    if (ln && ln.audio && !audio.paused && audio.readyState > 1) T = ln.start + audio.currentTime * 1000;
+    else T += dt;
+    if (T >= total) { finish(); return; }
+    while (cur < lines.length - 1 && T >= lines[cur].end) goLine(cur + 1);
+    tickCounters(); updateWords(); updateProgress();
+    requestAnimationFrame(frame);
+  }
+
+  function setAnimsPlaying(on) {
+    stage.getAnimations({ subtree: true }).forEach(function (a) {
+      try { if (on) { if (a.playState === 'paused') a.play(); } else a.pause(); } catch (e) {}
+    });
+  }
+
+  var bigWrap = $('#bigplayWrap'), bigCap = $('#bigplayCap');
+  function setPlaying(on) {
+    playing = on;
+    player.classList.toggle('is-playing', on);
+    $('#bPlay').setAttribute('aria-label', on ? 'Duraklat (boşluk)' : 'Oynat (boşluk)');
+    $('#bigplay').setAttribute('aria-label', ended ? 'Baştan oynat' : 'Özeti oynat');
+    setAnimsPlaying(on);
+    if (on) {
+      lastTs = performance.now(); requestAnimationFrame(frame);
+      var ln = lines[cur]; if (ln && ln.audio) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+      showUi();
+    } else { try { audio.pause(); } catch (e) {} showUi(true); }
+  }
+
+  function play() {
+    if (ended) { restart(true); return; }
+    if (!started) { started = true; bigWrap.hidden = true; track('video-play'); firstStart(); }
+    else { bigWrap.hidden = true; }
+    setPlaying(true);
+  }
+  function pause() { if (playing) setPlaying(false); }
+  function toggle() { playing ? pause() : play(); }
+
+  function firstStart() {
+    // poster sahnesini baştan, animasyonlu başlat
+    T = 0;
+    if (curScene) hideScene(curScene);
+    curScene = null; cur = -1;
+    goLine(0);
+  }
+  function restart(autoplay) {
+    ended = false; counters = []; T = 0;
+    SCENES.forEach(function (s) { if (!s.el.hidden) hideScene(s); });
+    curScene = null; cur = -1;
+    started = true; bigWrap.hidden = true;
+    if (!playing) { setPlaying(true); }
+    goLine(0);
+    if (autoplay && !playing) setPlaying(true);
+    track('video-play');
+  }
+  function finish() {
+    T = total; ended = true;
+    updateProgress(true); updateWords();
+    setPlaying(false);
+    bigCap.textContent = 'Baştan oynat';
+    $('#bigplay').setAttribute('aria-label', 'Baştan oynat');
+    bigWrap.hidden = false;
+    track('video-complete');
+  }
+
+  function seekTime(ms) {
+    ended = false; bigWrap.hidden = true;
+    var idx = 0;
+    for (var i = 0; i < lines.length; i++) { if (ms >= lines[i].start) idx = i; }
+    if (!started) { started = true; track('video-play'); }
+    T = lines[idx].start;
+    counters = [];
+    goLine(idx);
+    updateProgress(true);
+  }
+  function nextScene() { var s = curScene ? curScene.index : -1; if (s + 1 < SCENES.length) seekTime(SCENES[s + 1].start); else finish(); }
+  function prevScene() {
+    var s = curScene ? curScene.index : 0;
+    if (curScene && T - curScene.start > 2200) seekTime(curScene.start);
+    else seekTime(SCENES[Math.max(0, s - 1)].start);
+  }
+
+  /* ---------------- Kontroller ---------------- */
+  var idleTimer = null;
+  function showUi(keep) {
+    player.classList.remove('ui-idle');
+    clearTimeout(idleTimer);
+    if (!keep && playing) idleTimer = setTimeout(function () {
+      var a = document.activeElement;
+      if (playing && !(a && a.closest && a.closest('.controls'))) player.classList.add('ui-idle');
+    }, 2800);
+  }
+  ['pointermove', 'pointerdown', 'keydown'].forEach(function (ev) { player.addEventListener(ev, function () { showUi(); }); });
+  player.addEventListener('focusin', function () { showUi(); });
+
+  var touchHidden = false;
+  stage.addEventListener('pointerdown', function (e) { touchHidden = e.pointerType === 'touch' && player.classList.contains('ui-idle'); });
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('.controls, .bigplay-wrap, a, button')) return;
+    if (touchHidden) { touchHidden = false; return; }
+    if (!started) { play(); return; }
+    toggle();
+  });
+
+  $('#bigplay').addEventListener('click', function () { play(); });
+  $('#bPlay').addEventListener('click', toggle);
+  $('#bPrev').addEventListener('click', prevScene);
+  $('#bNext').addEventListener('click', nextScene);
+  $('#bRestart').addEventListener('click', function () { restart(true); });
+  var cc = $('#bCc');
+  function setCc(on) { player.classList.toggle('cc-off', !on); cc.setAttribute('aria-pressed', on ? 'true' : 'false'); try { localStorage.setItem('ns-video-cc', on ? '1' : '0'); } catch (e) {} }
+  cc.addEventListener('click', function () { setCc(player.classList.contains('cc-off')); });
+  try { if (localStorage.getItem('ns-video-cc') === '0') setCc(false); } catch (e) {}
+  $$('[data-act="restart"]').forEach(function (b) { b.addEventListener('click', function () { restart(true); }); });
+
+  var fsBtn = $('#bFs');
+  var fsEnabled = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+  if (!fsEnabled) fsBtn.hidden = true;
+  function toggleFs() {
+    var fe = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fe) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+    else { (player.requestFullscreen || player.webkitRequestFullscreen).call(player); }
+  }
+  fsBtn.addEventListener('click', toggleFs);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    if (t && t.closest && t.closest('.share-modal, .share-backdrop, details, summary')) return;
+    var k = e.key;
+    if (k === ' ' || k === 'k') {
+      if (tag === 'BUTTON' || tag === 'A') { if (k === ' ' ) return; }
+      e.preventDefault(); toggle();
+    } else if (k === 'ArrowRight') { e.preventDefault(); if (!started) { play(); } else nextScene(); }
+    else if (k === 'ArrowLeft') { e.preventDefault(); if (started) prevScene(); }
+    else if (k === 'c' || k === 'C') { setCc(player.classList.contains('cc-off')); }
+    else if (k === 'f' || k === 'F') { if (fsEnabled) toggleFs(); }
+    else if (k === 'Home') { e.preventDefault(); restart(true); }
+  });
+
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); });
+
+  /* ---------------- Metin dökümü ---------------- */
+  $('#transcriptBody').innerHTML = SCENES.map(function (s, i) {
+    return '<h3>' + (i + 1) + '. ' + s.title + '</h3><p>' + s.lines.map(function (l) { return l.text.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }).join(' ') + '</p>';
+  }).join('');
+
+  /* ---------------- Başlangıç: poster ---------------- */
+  var mins = Math.round(total / 1000);
+  bigCap.textContent = 'Özeti oynat · ' + Math.floor(mins / 60) + ' dk ' + ('0' + (mins % 60)).slice(-2) + ' sn';
+  goLine(0, { instant: true });
+  updateProgress(true);
+  // hata ayıklama / ekran görüntüsü için
+  window.__nsVideo = { seekLine: function (i) { started = true; bigWrap.hidden = true; T = lines[i].start; goLine(i); }, play: play, pause: pause, lines: lines, scenes: SCENES, get total() { return total; } };
+})();
+</script>
+</body>
+</html>

@@ -256,6 +256,12 @@
   .fig .fig-src { display: block; margin-top: 4px; font-size: 12px; color: var(--text-dim); }
   .fig .fig-src a { color: var(--accent); text-decoration: none; font-weight: 600; }
   .fig .fig-src a:hover { text-decoration: underline; }
+  .video-cta { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; margin: 1.5rem auto 0; padding: 10px 18px 10px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text); text-decoration: none; font-family: inherit; font-size: 0.95rem; white-space: nowrap; transition: border-color 0.2s ease; }
+  .video-cta:hover { border-color: var(--accent); }
+  .video-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .video-cta-icon { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); }
+  .video-cta-icon svg { width: 14px; height: 14px; fill: var(--bg); }
+  .video-cta-time { color: var(--text-dim); font-size: 0.85rem; }
 
   /* Meal Table */
   .meal-table-wrapper { overflow-x: auto; margin: 1.5rem 0; border-radius: 8px; border: 1px solid var(--border); }
@@ -545,6 +551,7 @@
       </svg>
       <figcaption>Aynı haftalık açık, iki farklı dağılım. Kesikli boş kısım, o gün yenmeyen miktar (açık).<span class="fig-src">Şematik çizim. 4:3'te kısıtlama gününde ihtiyacın %20'si yenir, %80'i açık kalır; günlük kısıtlama grubu her gün ihtiyacın yaklaşık %34'ünü kıstı. 3 × %80 ≈ 7 × %34, yani haftalık açık eşit. Oranlar ve eşit haftalık hedef için kaynak <a href="#ref-8" onclick="savePos(this)">8</a></span></figcaption>
     </figure>
+    <a class="video-cta" href="guide-intermittent-4-3-video.html"><span class="video-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>Animasyonlu özeti izle <span class="video-cta-time">1,5 dk</span></a>
   </section>
 
   <div class="divider"></div>
