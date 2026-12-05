@@ -69,9 +69,10 @@
   }
 
   .hero {
-    min-height: 78vh;
+    min-height: max(62vh, 560px);
     padding-top: 6rem;
     padding-bottom: 5rem;
+    border-bottom: 1px solid rgba(230, 189, 142, 0.25);
     background: #0d1424;
     color: #f4efe6;
     isolation: isolate;
@@ -94,16 +95,12 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(to bottom, rgba(13, 20, 36, 0) 86%, var(--bg) 100%),
       radial-gradient(ellipse at 50% 45%, rgba(13, 20, 36, 0.78) 0%, rgba(13, 20, 36, 0.62) 55%, rgba(13, 20, 36, 0.8) 100%);
     z-index: -1;
   }
 
   .hero > * { position: relative; z-index: 1; }
 
-  .hero-art { width: 112px; height: auto; margin-bottom: 1.4rem; overflow: visible; }
-  .hero-art .ha-line { fill: none; stroke: #e6bd8e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .hero-art .ha-slice { fill: #e6bd8e; stroke: none; }
 
   .hero-tag {
     font-size: 0.75rem;
@@ -356,7 +353,6 @@
     .guide { padding: 1.5rem 1.2rem 2.5rem; }
     .section h2 { font-size: 1.3rem; }
     .calendar-section { padding: 1.5rem 1rem 2.5rem; }
-    .hero-art { width: 96px; }
     .exp-toggle-text { display: none; }
     .exp-big strong { font-size: 1.8rem; }
   }
@@ -460,19 +456,10 @@
 
   <!-- Hero -->
   <section class="hero">
-    <svg class="hero-art" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
-      <path class="ha-line" d="M16 18V32Q16 38 22 38Q28 38 28 32V18M22 18V82"/>
-      <circle class="ha-line" cx="60" cy="50" r="34"/>
-      <circle class="ha-line" cx="60" cy="50" r="24"/>
-      <path class="ha-slice" d="M60 50L60 26A24 24 0 0 1 82.82 42.58Z"/>
-      <path class="ha-line" d="M98 82V18Q108 28 108 46H98"/>
-    </svg>
     <p class="hero-tag">Pratik Rehber</p>
     <h1>4:3 Aralıklı Oruç <em>Rehberi</em></h1>
     <p class="hero-desc">Haftada 3 gün çok düşük kalori, 4 gün normal beslenme. Nasıl uygulanır ve araştırmalar gerçekte ne gösteriyor?</p>
   </section>
-
-  <div class="divider"></div>
 
   <!-- Summary Cards -->
   <section class="summary-section">
@@ -627,7 +614,7 @@
           <div class="exp-source">Catenacci ve ark., 2025 · Annals of Internal Medicine <a href="#ref-8" class="ref" onclick="savePos(this)">8</a></div>
           <div class="exp-big"><strong>%7,6</strong><span>kilo kaybı, günlük kısıtlamada %5,0</span></div>
         </div>
-        <p>165 fazla kilolu ya da obez yetişkin 12 ay boyunca izlendi. İki grubun haftalık kalori açığı hedefi aynıydı. Bir grup her gün biraz az yedi, öteki haftada 3 gün ihtiyacının %20'sini yedi ve 4 gün normal beslendi. İki gruba da aynı yoğun destek verildi: grup görüşmeleri, beslenme eğitimi ve haftada 300 dakika egzersiz hedefi.</p>
+        <p>Araştırmacılar 165 fazla kilolu ya da obez yetişkini kurayla iki gruba ayırdı ve 12 ay boyunca takip etti. Gruplardan biri her gün biraz az yedi. Öteki haftada 3 gün ihtiyacının %20'sini yedi, kalan 4 gün normal beslendi. İki grubun haftalık kalori açığı hedefi aynıydı ve ikisi de aynı yoğun desteği aldı: grup görüşmeleri, beslenme eğitimi ve haftada 300 dakika egzersiz hedefi.</p>
         <p>12 ayın sonunda 4:3 grubu vücut ağırlığının ortalama <strong>%7,6</strong>'sını, günlük kısıtlama grubu <strong>%5,0</strong>'ını kaybetti. Fark <strong>2,89 kg</strong> (P=0,040). Araştırmacılar farkı metabolizmaya değil uyuma bağlıyor: iki grup da hedeflenen açığın altında kaldı, ama 4:3 grubu hedefe daha çok yaklaştı.</p>
         <p class="means"><strong>4:3 için anlamı:</strong> doğrudan kanıt bu. Fark gerçek ama mütevazı, tek bir çalışmadan geliyor ve katılımcılar yoğun destek aldı. Destek olmadan aynı sonucun çıkıp çıkmayacağı bilinmiyor.</p>
       </div>
@@ -656,8 +643,8 @@
           <div class="exp-big"><strong>6,4 kg</strong><span>kilo kaybı, günlük kısıtlamada 5,6 kg</span></div>
           <span class="exp-toggle"><span class="exp-toggle-text">Ayrıntı</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
         </summary>
-        <p>107 fazla kilolu kadın 6 ay izlendi. Bir grup haftada 2 gün yaklaşık 540 kcal yedi, öteki her gün biraz az. İki grubun toplam kalori kısıtlaması aynıydı. Kilo kaybı benzer çıktı: 5:2 grubunda <strong>6,4 kg</strong>, günlük kısıtlamada <strong>5,6 kg</strong>, fark anlamlı değil. <span class="term">İnsülin direnci<span class="term-tip">Hücrelerin insüline zayıf yanıt vermesi. Beden kan şekerini düşürmek için daha fazla insülin salgılamak zorunda kalır.</span></span> 5:2 grubunda biraz daha fazla azaldı (P=0,04), araştırmacılar bu farkı küçük buldu.</p>
-        <p class="means"><strong>4:3 için anlamı:</strong> haftalık toplam kısıtlama aynı olduğunda kilo kaybı da büyük ölçüde aynı. Aralıklı düzenin kendine özgü bir üstünlüğü varsa küçük.</p>
+        <p>Araştırmacılar 107 fazla kilolu kadını kurayla iki gruba ayırdı. Gruplardan biri 6 ay boyunca haftada 2 gün yaklaşık 540 kcal yedi, öteki her gün biraz az yedi. İki grubun toplam kalori kısıtlaması aynıydı. Kilo kaybı benzer çıktı: 5:2 grubunda <strong>6,4 kg</strong>, günlük kısıtlamada <strong>5,6 kg</strong>, fark anlamlı değil. <span class="term">İnsülin direnci<span class="term-tip">Hücrelerin insüline zayıf yanıt vermesi. Beden kan şekerini düşürmek için daha fazla insülin salgılamak zorunda kalır.</span></span> 5:2 grubunda biraz daha fazla azaldı (P=0,04), araştırmacılar bu farkı küçük buldu.</p>
+        <p class="means"><strong>4:3 için anlamı:</strong> kilo kaybını belirleyen şey haftalık toplam kısıtlama. Kısıtlamayı günlere nasıl dağıttığın pek fark yaratmıyor.</p>
       </details>
 
       <details class="experiment">
@@ -667,7 +654,7 @@
           <div class="exp-big"><strong>3,7 kg</strong><span>yağ kaybı, günlük kısıtlamada 2,0 kg</span></div>
           <span class="exp-toggle"><span class="exp-toggle-text">Ayrıntı</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
         </summary>
-        <p>115 fazla kilolu kadın 3 ay izlendi. Aralıklı gruplar haftada 2 gün yaklaşık 600-650 kcal yedi ve o günlerde karbonhidratı 40 gramın altında tuttu. Karşı grup her gün yaklaşık 1430 kcal yedi. Yağ kaybı aralıklı grupta <strong>3,7 kg</strong>, günlük kısıtlamada <strong>2,0 kg</strong> oldu (P=0,007). İnsülin direnci de aralıklı grupta daha çok azaldı.</p>
+        <p>Araştırmacılar 115 fazla kilolu kadını kurayla üç gruba ayırdı. Üç grubun da haftalık toplam kısıtlaması aynıydı. İki grup 3 ay boyunca haftada 2 gün karbonhidratı 40 gramın altında tuttu: biri o günlerde yaklaşık 600-650 kcal yedi, öteki protein ve yağı serbestçe yiyebildi. Üçüncü grup her gün yaklaşık 1430 kcal yedi. Yağ kaybı iki aralıklı grupta da <strong>3,7 kg</strong>, günlük kısıtlamada <strong>2,0 kg</strong> oldu (P=0,007 ve P=0,019). İnsülin direnci de aralıklı gruplarda daha çok azaldı.</p>
         <p class="means"><strong>4:3 için anlamı:</strong> kısıtlama günlerinin düşük karbonhidratlı olması da sonuca katkı yapmış olabilir. Hangisinin ne kadar katkı yaptığı bu çalışmadan ayrılamıyor.</p>
       </details>
 
@@ -678,7 +665,7 @@
           <div class="exp-big"><strong>%57</strong><span>açlık insülininde düşüş, karşılaştırma grubu yok</span></div>
           <span class="exp-toggle"><span class="exp-toggle-text">Ayrıntı</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
         </summary>
-        <p>16 normal kilolu yetişkin 22 gün boyunca bir gün hiç yemedi, ertesi gün serbest yedi. Karşılaştırma grubu yoktu. Açlık insülini <strong>%57</strong> düştü (P&lt;0,001), yağ yakımı günde 15 gramdan fazla arttı, dinlenme metabolizması anlamlı biçimde değişmedi. Ama açlık hissi ilk günden yükseldi ve deneme boyunca düşmedi.</p>
+        <p>16 normal kilolu yetişkin 22 gün boyunca gün aşırı oruç tuttu: bir gün hiç yemediler, ertesi gün istedikleri kadar yediler. Karşılaştırma grubu yoktu. Açlık insülini <strong>%57</strong> düştü (P&lt;0,001), yağ yakımı günde 15 gramdan fazla arttı, dinlenme metabolizması anlamlı biçimde değişmedi. Ama açlık hissi ilk günden yükseldi ve deneme boyunca düşmedi.</p>
         <p class="means"><strong>4:3 için anlamı:</strong> kısıtlama gününü tamamen boş geçirmek zor. 4:3'teki küçük öğünlerin gerekçesi bu.</p>
       </details>
 
@@ -689,7 +676,7 @@
           <div class="exp-big"><strong>5,2 kg</strong><span>kilo kaybı, 3,6 kg'ı yağ, diyetsiz grupla karşılaştırıldı</span></div>
           <span class="exp-toggle"><span class="exp-toggle-text">Ayrıntı</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
         </summary>
-        <p>32 normal ya da fazla kilolu yetişkin 12 hafta izlendi ve hiç diyet yapmayan bir grupla karşılaştırıldı. Kısıtlama günlerinde ihtiyacın %25'i yendi, 4:3'teki küçük öğünlere yakın bir miktar. Ortalama <strong>5,2 kg</strong> verildi, bunun 3,6 kg'ı yağdı. Yağsız kütle (kas, kemik ve su toplamı) değişmedi, trigliserit (kandaki yağ) %20 düştü.</p>
+        <p>Araştırmacılar 32 normal kilolu ya da fazla kilolu yetişkini kurayla iki gruba ayırdı. Gruplardan biri 12 hafta boyunca gün aşırı diyet yaptı ve kısıtlama günlerinde ihtiyacının %25'ini yedi. Bu miktar 4:3'teki küçük öğünlere yakın. Öteki grup hiç diyet yapmadı. Ortalama <strong>5,2 kg</strong> verildi, bunun 3,6 kg'ı yağdı. Yağsız kütle (kas, kemik ve su toplamı) değişmedi, trigliserit (kandaki yağ) %20 düştü.</p>
         <p class="means"><strong>4:3 için anlamı:</strong> küçük öğünlü kısıtlama günleriyle yağsız kütleyi koruyarak yağ kaybı mümkün. Ama günlük diyetle değil diyetsiz bir grupla karşılaştırıldığı için "daha iyi" olduğunu göstermez.</p>
       </details>
 
@@ -700,7 +687,7 @@
           <div class="exp-big"><strong>%38</strong><span>çalışmayı bıraktı, günlük kısıtlamada %29</span></div>
           <span class="exp-toggle"><span class="exp-toggle-text">Ayrıntı</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
         </summary>
-        <p>100 obez yetişkin üç gruba ayrıldı: gün aşırı oruç, her gün biraz az yemek ve diyet yapmayan kontrol. Bir yılın sonunda iki diyet grubu benzer miktarda kilo vermişti. Araştırmacılar gün aşırı orucun günlük kısıtlamadan üstün olmadığı sonucuna vardı. Çalışmayı bırakanlar en çok gün aşırı oruç grubundaydı: <strong>%38</strong>, günlük kısıtlamada <strong>%29</strong>.</p>
+        <p>Araştırmacılar 100 obez yetişkini kurayla üç gruba ayırdı: gün aşırı oruç, her gün biraz az yemek ve diyet yapmayan bir kontrol grubu. Bir yılın sonunda iki diyet grubu benzer miktarda kilo vermişti. Araştırmacılar gün aşırı orucun günlük kısıtlamadan üstün olmadığı sonucuna vardı. Çalışmayı bırakanlar en çok gün aşırı oruç grubundaydı: <strong>%38</strong>, günlük kısıtlamada <strong>%29</strong>.</p>
         <p class="means"><strong>4:3 için anlamı:</strong> aralıklı bir düzen kendiliğinden daha iyi sonuç vermiyor. Kısıtlama günleri sıklaştıkça bırakmak da kolaylaşabiliyor.</p>
       </details>
 
@@ -732,8 +719,8 @@
           <tbody role="rowgroup">
             <tr role="row">
               <td role="rowheader"><strong>Ne yapıyorsun?</strong></td>
-              <td role="cell" data-label="Ne yapıyorsun?">Haftada 3 gün ihtiyacın ~%20'si</td>
-              <td role="cell" data-label="Ne yapıyorsun?">Haftada 2 gün ~500-600 kcal</td>
+              <td role="cell" data-label="Ne yapıyorsun?">Haftada 3 gün ihtiyacının ~%20'si (400-600 kcal)</td>
+              <td role="cell" data-label="Ne yapıyorsun?">Haftada 2 gün ihtiyacının ~%25'i (500-600 kcal)</td>
               <td role="cell" data-label="Ne yapıyorsun?">Her gün 8 saat içinde ye</td>
               <td role="cell" data-label="Ne yapıyorsun?">Her gün biraz daha az ye</td>
             </tr>
