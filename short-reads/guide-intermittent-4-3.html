@@ -68,38 +68,84 @@
     overflow: hidden;
   }
 
+  .hero {
+    min-height: 78vh;
+    padding-top: 6rem;
+    padding-bottom: 5rem;
+    background: #0d1424;
+    color: #f4efe6;
+    isolation: isolate;
+  }
+
+  /* Blurred photo (extended past the edges so the blur never bleeds light) */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=80') center/cover no-repeat;
+    filter: blur(5px) saturate(0.9);
+    opacity: 0.55;
+    z-index: -2;
+  }
+
+  /* Dark veil for legibility, fading into the page background at the bottom */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(13, 20, 36, 0) 86%, var(--bg) 100%),
+      radial-gradient(ellipse at 50% 45%, rgba(13, 20, 36, 0.78) 0%, rgba(13, 20, 36, 0.62) 55%, rgba(13, 20, 36, 0.8) 100%);
+    z-index: -1;
+  }
+
   .hero > * { position: relative; z-index: 1; }
 
   .hero-art { width: 112px; height: auto; margin-bottom: 1.4rem; overflow: visible; }
-  .hero-art .ha-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .hero-art .ha-slice { fill: var(--accent); stroke: none; }
+  .hero-art .ha-line { fill: none; stroke: #e6bd8e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero-art .ha-slice { fill: #e6bd8e; stroke: none; }
 
   .hero-tag {
     font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 2.5px;
-    color: var(--accent);
-    margin-bottom: 1rem;
+    letter-spacing: 3px;
+    color: #e6bd8e;
+    margin-bottom: 1.2rem;
   }
 
   .hero h1 {
     font-family: var(--serif);
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
     font-weight: 400;
-    line-height: 1.2;
-    max-width: 600px;
-    margin-bottom: 1rem;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    max-width: 760px;
+    margin-bottom: 1.4rem;
+    color: #fbf7ef;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
   }
 
-  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero h1 em { font-style: italic; color: #e6bd8e; }
 
   .hero-desc {
-    font-size: 1.1rem;
-    color: var(--text-dim);
-    max-width: 520px;
-    line-height: 1.6;
+    font-size: 1.15rem;
+    color: #e4dfd5;
+    max-width: 540px;
+    line-height: 1.65;
   }
+
+  /* TOC rail floats over the hero on desktop: light text while the hero is behind it */
+  @media (min-width: 1200px) {
+    body.on-hero .toc-row { opacity: 1; }
+    body.on-hero .toc-row, body.on-hero .toc-row .toc-num, body.on-hero .toc-row .toc-title { color: #e4dfd5; }
+    body.on-hero .toc-row .toc-marker { background: #e4dfd5; }
+    body.on-hero .toc-row.active, body.on-hero .toc-row.active .toc-num, body.on-hero .toc-row.active .toc-title { color: #e6bd8e; }
+    body.on-hero .toc-row.active .toc-marker { background: #e6bd8e; }
+  }
+
+  /* Fixed chrome stays readable over the dark hero (top of page only, scrolls away with it) */
+  .home-toggle, .theme-toggle, .share-toggle, .toc-toggle { box-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); }
 
   /* Summary Cards */
   .summary-section {
@@ -146,8 +192,8 @@
   .calendar-section .fig { margin: 0; }
   .calendar-section .fig svg { max-width: 420px; }
   .fig .wk-base { stroke: var(--divider); stroke-width: 1; fill: none; }
-  .fig .bar-fast { fill: var(--accent); }
-  .fig .bar-daily { fill: var(--surface); stroke: var(--text-dim); stroke-width: 1.5; }
+  .fig .eaten { fill: var(--accent); }
+  .fig .gap { fill: none; stroke: var(--text-dim); stroke-width: 1.2; stroke-dasharray: 3 3; }
   .fig .wk-eq { font-weight: 600; fill: var(--accent); }
 
   /* Guide Content */
@@ -399,6 +445,19 @@
     </div>
   </nav>
 
+  <script>
+    (function () {
+      function upd() {
+        var h = document.querySelector('.hero');
+        if (!h) return;
+        document.body.classList.toggle('on-hero', h.getBoundingClientRect().bottom - 140 > 0 && window.scrollY < h.offsetHeight - 140);
+      }
+      window.addEventListener('scroll', upd, { passive: true });
+      window.addEventListener('resize', upd);
+      document.addEventListener('DOMContentLoaded', upd);
+    })();
+  </script>
+
   <!-- Hero -->
   <section class="hero">
     <svg class="hero-art" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
@@ -441,77 +500,63 @@
   <section class="calendar-section">
     <h2 id="h01">Örnek Haftalık Takvim<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h2>
     <figure class="fig" id="week-fig">
-      <svg viewBox="0 0 340 252" role="img" aria-label="Haftalık kalori açığı şeması. Üst satır, 4:3: salı, perşembe ve cumartesi günleri büyük açık, diğer dört gün normal beslenme ve açık yok. Alt satır, her gün kalori kısıtlaması: yedi günün her birinde eşit küçük açık. İki satırın haftalık toplam açığı aynı.">
+      <svg viewBox="0 0 340 328" role="img" aria-label="Haftalık yenen kalori şeması. Her gün aynı boyda bir çerçeve, o günün enerji ihtiyacı. Dolu kısım yenen, kesikli boş kısım açık. Üst satır, 4:3: pazartesi, çarşamba, cuma ve pazar ihtiyacın tamamı yenir; salı, perşembe ve cumartesi ihtiyacın yalnız yüzde 20'si yenir, yüzde 80'i açık kalır. Alt satır, her gün kalori kısıtlaması: yedi günün her birinde ihtiyacın yaklaşık yüzde 66'sı yenir. İki satırın haftalık toplam açığı aynı.">
+        <text x="0" y="12" class="t-dim">Dolu kısım: yenen. Kesikli boş kısım: açık (eksik).</text>
+        <text x="0" y="28" class="t-dim">Çerçeve: o günün enerji ihtiyacı. Yüzde: yenen kısım.</text>
         <g data-row="43">
-          <text x="0" y="14" class="t-dim">4:3 (haftada 3 kısıtlama günü)</text>
-          <line x1="0" y1="82" x2="340" y2="82" class="wk-base"/>
+          <text x="0" y="52" class="t-strong">4:3 (haftada 3 kısıtlama günü)</text>
           <g data-day="1" data-kind="normal">
-            <text x="26" y="100" text-anchor="middle" class="t-strong">Pzt</text>
-            <text x="26" y="115" text-anchor="middle" class="t-dim">Normal</text>
+            <rect x="12" y="62" width="28" height="60" rx="3" class="eaten"/>
+            <text x="26" y="140" text-anchor="middle" class="t-strong">Pzt</text>
+            <text x="26" y="155" text-anchor="middle" class="t-dim">%100</text>
           </g>
           <g data-day="2" data-kind="fast">
-            <path d="M60 82V38Q60 34 64 34H84Q88 34 88 38V82Z" class="bar-fast"/>
-            <text x="74" y="100" text-anchor="middle" class="t-strong">Sal</text>
-            <text x="74" y="115" text-anchor="middle" class="t-dim">~%20</text>
+            <rect x="60" y="62" width="28" height="48" rx="3" class="gap"/>
+            <rect x="60" y="110" width="28" height="12" rx="2" class="eaten"/>
+            <text x="74" y="140" text-anchor="middle" class="t-strong">Sal</text>
+            <text x="74" y="155" text-anchor="middle" class="t-dim">%20</text>
           </g>
           <g data-day="3" data-kind="normal">
-            <text x="122" y="100" text-anchor="middle" class="t-strong">Çar</text>
-            <text x="122" y="115" text-anchor="middle" class="t-dim">Normal</text>
+            <rect x="108" y="62" width="28" height="60" rx="3" class="eaten"/>
+            <text x="122" y="140" text-anchor="middle" class="t-strong">Çar</text>
+            <text x="122" y="155" text-anchor="middle" class="t-dim">%100</text>
           </g>
           <g data-day="4" data-kind="fast">
-            <path d="M156 82V38Q156 34 160 34H180Q184 34 184 38V82Z" class="bar-fast"/>
-            <text x="170" y="100" text-anchor="middle" class="t-strong">Per</text>
-            <text x="170" y="115" text-anchor="middle" class="t-dim">~%20</text>
+            <rect x="156" y="62" width="28" height="48" rx="3" class="gap"/>
+            <rect x="156" y="110" width="28" height="12" rx="2" class="eaten"/>
+            <text x="170" y="140" text-anchor="middle" class="t-strong">Per</text>
+            <text x="170" y="155" text-anchor="middle" class="t-dim">%20</text>
           </g>
           <g data-day="5" data-kind="normal">
-            <text x="218" y="100" text-anchor="middle" class="t-strong">Cum</text>
-            <text x="218" y="115" text-anchor="middle" class="t-dim">Normal</text>
+            <rect x="204" y="62" width="28" height="60" rx="3" class="eaten"/>
+            <text x="218" y="140" text-anchor="middle" class="t-strong">Cum</text>
+            <text x="218" y="155" text-anchor="middle" class="t-dim">%100</text>
           </g>
           <g data-day="6" data-kind="fast">
-            <path d="M252 82V38Q252 34 256 34H276Q280 34 280 38V82Z" class="bar-fast"/>
-            <text x="266" y="100" text-anchor="middle" class="t-strong">Cmt</text>
-            <text x="266" y="115" text-anchor="middle" class="t-dim">~%20</text>
+            <rect x="252" y="62" width="28" height="48" rx="3" class="gap"/>
+            <rect x="252" y="110" width="28" height="12" rx="2" class="eaten"/>
+            <text x="266" y="140" text-anchor="middle" class="t-strong">Cmt</text>
+            <text x="266" y="155" text-anchor="middle" class="t-dim">%20</text>
           </g>
           <g data-day="7" data-kind="normal">
-            <text x="314" y="100" text-anchor="middle" class="t-strong">Paz</text>
-            <text x="314" y="115" text-anchor="middle" class="t-dim">Normal</text>
+            <rect x="300" y="62" width="28" height="60" rx="3" class="eaten"/>
+            <text x="314" y="140" text-anchor="middle" class="t-strong">Paz</text>
+            <text x="314" y="155" text-anchor="middle" class="t-dim">%100</text>
           </g>
         </g>
         <g data-row="daily">
-          <text x="0" y="150" class="t-dim">Her gün kalori kısıtlaması</text>
-          <line x1="0" y1="190" x2="340" y2="190" class="wk-base"/>
-          <g data-day="1">
-            <path d="M12.75 190V173.4Q12.75 169.4 16.75 169.4H35.25Q39.25 169.4 39.25 173.4V190Z" class="bar-daily"/>
-            <text x="26" y="208" text-anchor="middle" class="t-strong">Pzt</text>
-          </g>
-          <g data-day="2">
-            <path d="M60.75 190V173.4Q60.75 169.4 64.75 169.4H83.25Q87.25 169.4 87.25 173.4V190Z" class="bar-daily"/>
-            <text x="74" y="208" text-anchor="middle" class="t-strong">Sal</text>
-          </g>
-          <g data-day="3">
-            <path d="M108.75 190V173.4Q108.75 169.4 112.75 169.4H131.25Q135.25 169.4 135.25 173.4V190Z" class="bar-daily"/>
-            <text x="122" y="208" text-anchor="middle" class="t-strong">Çar</text>
-          </g>
-          <g data-day="4">
-            <path d="M156.75 190V173.4Q156.75 169.4 160.75 169.4H179.25Q183.25 169.4 183.25 173.4V190Z" class="bar-daily"/>
-            <text x="170" y="208" text-anchor="middle" class="t-strong">Per</text>
-          </g>
-          <g data-day="5">
-            <path d="M204.75 190V173.4Q204.75 169.4 208.75 169.4H227.25Q231.25 169.4 231.25 173.4V190Z" class="bar-daily"/>
-            <text x="218" y="208" text-anchor="middle" class="t-strong">Cum</text>
-          </g>
-          <g data-day="6">
-            <path d="M252.75 190V173.4Q252.75 169.4 256.75 169.4H275.25Q279.25 169.4 279.25 173.4V190Z" class="bar-daily"/>
-            <text x="266" y="208" text-anchor="middle" class="t-strong">Cmt</text>
-          </g>
-          <g data-day="7">
-            <path d="M300.75 190V173.4Q300.75 169.4 304.75 169.4H323.25Q327.25 169.4 327.25 173.4V190Z" class="bar-daily"/>
-            <text x="314" y="208" text-anchor="middle" class="t-strong">Paz</text>
-          </g>
+          <text x="0" y="184" class="t-strong">Her gün kalori kısıtlaması</text>
+          <g data-day="1"><rect x="12" y="196" width="28" height="20.4" rx="3" class="gap"/><rect x="12" y="216.4" width="28" height="39.6" rx="2" class="eaten"/><text x="26" y="274" text-anchor="middle" class="t-strong">Pzt</text><text x="26" y="289" text-anchor="middle" class="t-dim">%66</text></g>
+          <g data-day="2"><rect x="60" y="196" width="28" height="20.4" rx="3" class="gap"/><rect x="60" y="216.4" width="28" height="39.6" rx="2" class="eaten"/><text x="74" y="274" text-anchor="middle" class="t-strong">Sal</text><text x="74" y="289" text-anchor="middle" class="t-dim">%66</text></g>
+          <g data-day="3"><rect x="108" y="196" width="28" height="20.4" rx="3" class="gap"/><rect x="108" y="216.4" width="28" height="39.6" rx="2" class="eaten"/><text x="122" y="274" text-anchor="middle" class="t-strong">Çar</text><text x="122" y="289" text-anchor="middle" class="t-dim">%66</text></g>
+          <g data-day="4"><rect x="156" y="196" width="28" height="20.4" rx="3" class="gap"/><rect x="156" y="216.4" width="28" height="39.6" rx="2" class="eaten"/><text x="170" y="274" text-anchor="middle" class="t-strong">Per</text><text x="170" y="289" text-anchor="middle" class="t-dim">%66</text></g>
+          <g data-day="5"><rect x="204" y="196" width="28" height="20.4" rx="3" class="gap"/><rect x="204" y="216.4" width="28" height="39.6" rx="2" class="eaten"/><text x="218" y="274" text-anchor="middle" class="t-strong">Cum</text><text x="218" y="289" text-anchor="middle" class="t-dim">%66</text></g>
+          <g data-day="6"><rect x="252" y="196" width="28" height="20.4" rx="3" class="gap"/><rect x="252" y="216.4" width="28" height="39.6" rx="2" class="eaten"/><text x="266" y="274" text-anchor="middle" class="t-strong">Cmt</text><text x="266" y="289" text-anchor="middle" class="t-dim">%66</text></g>
+          <g data-day="7"><rect x="300" y="196" width="28" height="20.4" rx="3" class="gap"/><rect x="300" y="216.4" width="28" height="39.6" rx="2" class="eaten"/><text x="314" y="274" text-anchor="middle" class="t-strong">Paz</text><text x="314" y="289" text-anchor="middle" class="t-dim">%66</text></g>
         </g>
-        <text x="170" y="240" text-anchor="middle" class="wk-eq" data-total>Haftalık toplam açık iki satırda da aynı</text>
+        <text x="170" y="318" text-anchor="middle" class="wk-eq" data-total>Haftalık toplam açık iki satırda da aynı</text>
       </svg>
-      <figcaption>Aynı haftalık açık, iki farklı dağılım. Çubuk, o gün verilen kalori açığı.<span class="fig-src">Şematik çizim. Kısıtlama günü ihtiyacın ~%20'sini yersin, açık o günde toplanır. Günlük satır aynı toplamı yedi güne eşit böler. Çalışmada iki grubun haftalık açık hedefi aynıydı, kaynak <a href="#ref-8" onclick="savePos(this)">8</a></span></figcaption>
+      <figcaption>Aynı haftalık açık, iki farklı dağılım. Kesikli boş kısım, o gün yenmeyen miktar (açık).<span class="fig-src">Şematik çizim. 4:3'te kısıtlama gününde ihtiyacın %20'si yenir, %80'i açık kalır; günlük kısıtlama grubu her gün ihtiyacın yaklaşık %34'ünü kıstı. 3 × %80 ≈ 7 × %34, yani haftalık açık eşit. Oranlar ve eşit haftalık hedef için kaynak <a href="#ref-8" onclick="savePos(this)">8</a></span></figcaption>
     </figure>
   </section>
 
@@ -548,7 +593,7 @@
 
       <p>Kilo kaybının kaynağı her diyette aynı: haftalık kalori açığı. 4:3'te bu açık haftaya eşit dağılmaz. 3 gün büyük bir açık verirsin, 4 gün hiç açık vermezsin. Aynı toplam açığı her gün biraz az yiyerek de verebilirsin. 4:3'ü farklı kılan, açığın miktarı değil haftaya dağılış biçimi.</p>
 
-      <p>Bu dağılışın iki olası etkisi var. Biri bedende: kısıtlama günlerinde insülin düşük seyreder ve beden enerjinin daha büyük kısmını depolanmış yağdan karşılamaya başlar<a href="#ref-6" class="ref" onclick="savePos(this)">6</a>. Öteki davranışta: haftanın 4 gününde kalori saymak gerekmez, kurallar basittir. Araştırmalar bugün ikinci etkinin daha belirleyici olduğunu düşündürüyor (bkz. <a href="#h04">Kanıtlar</a>).</p>
+      <p>Bu dağılışın iki olası etkisi var. Biri bedende: kısıtlama günlerinde insülin düşük seyreder ve beden enerjinin daha büyük kısmını depolanmış yağdan karşılamaya başlar<a href="#ref-6" class="ref" onclick="savePos(this)">6</a>. Öteki davranışta: haftanın 4 gününde kalori saymak gerekmez, kurallar basittir. Araştırmalar bugün ikinci etkinin daha belirleyici olduğunu düşündürüyor. Ayrıntısı <a href="#h04">Kanıtlar</a> bölümünde.</p>
 
       <h3 class="sub-heading" id="h11">Kısıtlama gününde ne oluyor?<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
 
@@ -797,7 +842,7 @@
 
       <h3 class="sub-heading" id="h14">Normal gün<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
 
-      <p>Örnekteki toplam yaklaşık 500 kcal. Kendi kısıtlama günün ihtiyacına göre biraz daha az ya da fazla olabilir (bkz. <a href="#h09">Sık sorulan sorular</a>).</p>
+      <p>Örnekteki toplam yaklaşık 500 kcal. Kendi kısıtlama günün ihtiyacına göre biraz daha az ya da fazla olabilir. Ayrıntısı <a href="#h09">Sık sorulan sorular</a> bölümünde.</p>
 
       <p>Normal günlerde özel bir kısıtlama yok. Dengeli beslen, yeterli protein al, sebze ve meyve tüket. Kalori saymana gerek yok, ama porsiyonları büyütme. Normal porsiyonlarda 2-3 öğün ye.</p>
     </div>
