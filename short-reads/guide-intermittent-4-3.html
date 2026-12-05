@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>4:3 Aralıklı Oruç Rehberi — NS Articles</title>
-<meta name="description" content="NS Articles · Bilim, psikoloji ve davranış üzerine denemeler.">
-<meta name="word-count" content="1685">
-<meta name="reading-time" content="8">
+<meta name="description" content="Haftada 3 gün çok düşük kalori, 4 gün normal beslenme. 4:3 aralıklı oruç nasıl uygulanır ve araştırmalar gerçekte ne gösteriyor?">
+<meta name="word-count" content="2323">
+<meta name="reading-time" content="11">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NS Articles">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="4:3 Aralıklı Oruç Rehberi">
-<meta property="og:description" content="NS Articles · Bilim, psikoloji ve davranış üzerine denemeler.">
+<meta property="og:description" content="Haftada 3 gün çok düşük kalori, 4 gün normal beslenme. 4:3 aralıklı oruç nasıl uygulanır ve araştırmalar gerçekte ne gösteriyor?">
 <meta property="og:url" content="https://menesdurmushw.github.io/NSArticles/short-reads/guide-intermittent-4-3.html">
 <meta property="og:image" content="https://menesdurmushw.github.io/NSArticles/og-default.png">
 <meta property="og:image:width" content="1200">
@@ -130,7 +130,6 @@
   }
 
   .stat-card:hover { transform: translateY(-2px); }
-  .stat-card .stat-icon { font-size: 1.8rem; margin-bottom: 10px; display: block; }
   .stat-card .stat-label { font-family: var(--sans); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-dim); margin-bottom: 6px; }
   .stat-card .stat-value { font-family: var(--serif); font-size: 1rem; line-height: 1.4; color: var(--text); }
 
@@ -196,12 +195,6 @@
     line-height: 1.3;
   }
 
-  .day-icon {
-    font-size: 1.4rem;
-    display: block;
-    margin-bottom: 6px;
-  }
-
   .calendar-legend {
     display: flex;
     justify-content: center;
@@ -259,6 +252,22 @@
   .experiment-title { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; }
   .experiment p { font-size: 0.95rem; margin-bottom: 0.8rem; text-align: justify; }
   .experiment p:last-child { margin-bottom: 0; }
+  .experiment .proto { display: inline-block; margin-right: 8px; padding: 1px 8px; border: 1px solid var(--accent); border-radius: 10px; font-size: 0.7rem; letter-spacing: 0.6px; vertical-align: 1px; }
+  .experiment .means { font-weight: 400; }
+  .experiment .means strong { color: var(--accent); font-weight: 600; }
+
+  /* Inline SVG figure */
+  .fig { margin: 34px 0 38px; }
+  .fig svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; overflow: visible; }
+  .fig text { font-family: 'Source Sans 3', sans-serif; font-size: 13px; fill: var(--text); }
+  .fig .t-dim { fill: var(--text-dim); }
+  .fig .t-strong { font-weight: 600; }
+  .fig .m-acc { fill: var(--accent); }
+  .fig .m-ctx { fill: var(--surface); stroke: var(--text-dim); stroke-width: 1.5; }
+  .fig figcaption { max-width: 520px; margin: 16px auto 0; text-align: center; font-size: 15px; line-height: 1.55; color: var(--text); }
+  .fig .fig-src { display: block; margin-top: 4px; font-size: 12px; color: var(--text-dim); }
+  .fig .fig-src a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .fig .fig-src a:hover { text-decoration: underline; }
 
   /* Meal Table */
   .meal-table-wrapper { overflow-x: auto; margin: 1.5rem 0; border-radius: 8px; border: 1px solid var(--border); }
@@ -276,13 +285,6 @@
   .step-list li::before { content: counter(step-counter); flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-glow); color: var(--accent); font-family: var(--serif); font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
   .step-list li strong { color: var(--text); font-weight: 600; }
 
-  /* Benefit Cards */
-  .benefit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 1.5rem 0; }
-  .benefit-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 16px; }
-  .benefit-card .benefit-icon { font-size: 1.4rem; margin-bottom: 6px; display: block; }
-  .benefit-card .benefit-title { font-family: var(--sans); font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-  .benefit-card .benefit-desc { font-size: 0.82rem; color: var(--text); opacity: 0.75; line-height: 1.5; }
-
   /* Checklist */
   .checklist { list-style: none; padding: 0; margin: 1rem 0; }
   .checklist li { padding: 6px 0 6px 28px; position: relative; font-size: 1rem; margin-bottom: 4px; }
@@ -298,7 +300,7 @@
   .faq-question .faq-arrow { flex-shrink: 0; font-size: 0.7rem; color: var(--accent); transition: transform 0.3s; }
   .faq-item.open .faq-arrow { transform: rotate(90deg); }
   .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-  .faq-answer-inner { padding: 0 0 18px; font-size: 0.95rem; color: var(--text-dim); line-height: 1.7; }
+  .faq-answer-inner { padding: 0 0 18px; font-size: 0.95rem; color: var(--text-dim); line-height: 1.7; text-align: justify; }
   .faq-item.open .faq-answer { max-height: 500px; }
 
   /* Comparison table */
@@ -320,19 +322,9 @@
   #fab-back { position: fixed; bottom: 2rem; right: 2rem; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff; border: none; cursor: pointer; display: none; align-items: center; justify-content: center; transition: transform 0.2s ease, opacity 0.2s ease; z-index: 90; }
   #fab-back:hover { transform: scale(1.1); }
 
-  /* TOC Sidebar */
-  .toc-sidebar { position: fixed; top: 50%; transform: translateY(-50%); left: max(16px, calc((100vw - 680px) / 2 - 220px)); width: 180px; z-index: 50; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
-  .toc-sidebar.visible { opacity: 1; pointer-events: auto; }
-  .toc-sidebar ul { list-style: none; margin: 0; padding: 0; }
-  .toc-sidebar .toc-link { display: block; padding: 5px 0 5px 12px; font-family: var(--sans); font-size: 0.72rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s, border-color 0.2s; border-left: 2px solid transparent; line-height: 1.4; }
-  .toc-sidebar .toc-link.active { color: var(--accent); border-left-color: var(--accent); }
-  .toc-sidebar .toc-link:hover { color: var(--text); }
-  @media (max-width: 1100px) { .toc-sidebar { display: none; } }
-
   /* Responsive */
   @media (max-width: 768px) {
     .summary-grid { grid-template-columns: repeat(2, 1fr); }
-    .benefit-grid { grid-template-columns: 1fr; }
     .hero { min-height: 50vh; padding: 3rem 1.5rem; }
     .guide { padding: 2rem 1.5rem 3rem; }
     .week-grid { gap: 6px; }
@@ -348,7 +340,6 @@
     .section h2 { font-size: 1.3rem; }
     .day-card { padding: 10px 2px; }
     .day-name { font-size: 0.6rem; }
-    .day-icon { font-size: 1.1rem; }
     .day-label { font-size: 0.65rem; }
   }
 
@@ -386,52 +377,52 @@
     <div class="toc-list">
       <a href="#h01" class="toc-row toc-level-1">
         <span class="toc-marker"></span>
-        <span class="toc-num">01</span>
+        <span class="toc-num">·</span>
         <span class="toc-title">Haftalık Takvim</span>
       </a>
       <a href="#h02" class="toc-row toc-level-1">
         <span class="toc-marker"></span>
-        <span class="toc-num">02</span>
+        <span class="toc-num">01</span>
         <span class="toc-title">Nedir</span>
       </a>
       <a href="#h03" class="toc-row toc-level-1">
         <span class="toc-marker"></span>
-        <span class="toc-num">03</span>
+        <span class="toc-num">02</span>
         <span class="toc-title">Nasıl çalışır</span>
       </a>
       <a href="#h04" class="toc-row toc-level-1">
         <span class="toc-marker"></span>
-        <span class="toc-num">04</span>
-        <span class="toc-title">Faydaları</span>
+        <span class="toc-num">03</span>
+        <span class="toc-title">Kanıtlar</span>
       </a>
       <a href="#h05" class="toc-row toc-level-1">
         <span class="toc-marker"></span>
-        <span class="toc-num">05</span>
+        <span class="toc-num">04</span>
         <span class="toc-title">Karşılaştırma</span>
       </a>
       <a href="#h06" class="toc-row toc-level-1">
         <span class="toc-marker"></span>
-        <span class="toc-num">06</span>
+        <span class="toc-num">05</span>
         <span class="toc-title">Nasıl başlanır</span>
       </a>
       <a href="#h07" class="toc-row toc-level-1">
         <span class="toc-marker"></span>
-        <span class="toc-num">07</span>
+        <span class="toc-num">06</span>
         <span class="toc-title">Haftalık program</span>
       </a>
       <a href="#h08" class="toc-row toc-level-1">
         <span class="toc-marker"></span>
-        <span class="toc-num">08</span>
+        <span class="toc-num">07</span>
         <span class="toc-title">Dikkat edilecekler</span>
       </a>
       <a href="#h09" class="toc-row toc-level-1">
         <span class="toc-marker"></span>
-        <span class="toc-num">09</span>
+        <span class="toc-num">08</span>
         <span class="toc-title">Sık sorulan sorular</span>
       </a>
       <a href="#h10" class="toc-row toc-level-1">
         <span class="toc-marker"></span>
-        <span class="toc-num">10</span>
+        <span class="toc-num">·</span>
         <span class="toc-title">Kaynakça</span>
       </a>
     </div>
@@ -441,7 +432,7 @@
   <section class="hero">
     <p class="hero-tag">Pratik Rehber</p>
     <h1>4:3 Aralıklı Oruç <em>Rehberi</em></h1>
-    <p class="hero-desc">Haftada 3 gün kalori kısıtlaması, 4 gün normal beslenme. Daha yoğun ama daha etkili bir aralıklı oruç protokolü.</p>
+    <p class="hero-desc">Haftada 3 gün çok düşük kalori, 4 gün normal beslenme. Nasıl uygulanır ve araştırmalar gerçekte ne gösteriyor?</p>
   </section>
 
   <div class="divider"></div>
@@ -463,7 +454,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Kanıt düzeyi</div>
-        <div class="stat-value">Güçlü</div>
+        <div class="stat-value">Orta</div>
       </div>
     </div>
   </section>
@@ -480,7 +471,7 @@
       <div class="day-card fast">
 
         <div class="day-name">Sal</div>
-        <div class="day-label">~500 kcal</div>
+        <div class="day-label">~%20</div>
       </div>
       <div class="day-card normal">
 
@@ -490,7 +481,7 @@
       <div class="day-card fast">
 
         <div class="day-name">Per</div>
-        <div class="day-label">~500 kcal</div>
+        <div class="day-label">~%20</div>
       </div>
       <div class="day-card normal">
 
@@ -500,7 +491,7 @@
       <div class="day-card fast">
 
         <div class="day-name">Cmt</div>
-        <div class="day-label">~500 kcal</div>
+        <div class="day-label">~%20</div>
       </div>
       <div class="day-card normal">
 
@@ -510,7 +501,7 @@
     </div>
     <div class="calendar-legend">
       <span><span class="legend-dot normal"></span>Normal beslenme</span>
-      <span><span class="legend-dot fast"></span>Kısıtlama (~500 kcal)</span>
+      <span><span class="legend-dot fast"></span>Kısıtlama (ihtiyacın ~%20'si)</span>
     </div>
   </section>
 
@@ -526,13 +517,15 @@
       <div class="section-num">01</div>
       <h2 id="h02">Nedir?<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h2>
 
-      <p>4:3 aralıklı oruç, haftanın 3 gününde kalori alımınızı ciddi şekilde kısıtlamanız (~500 kcal kadınlar, ~600 kcal erkekler), kalan 4 günde normal yemeniz üzerine kurulu bir protokol (uygulama düzeni). Bazı kaynaklarda "alternate day fasting" (gün aşırı oruç) varyasyonu olarak da geçer.</p>
+      <p>4:3 aralıklı oruç bir protokol (uygulama düzeni): haftanın ardışık olmayan 3 gününde günlük enerji ihtiyacının yalnızca <strong>%20</strong> kadarını yersin, kalan 4 gün normal beslenirsin. Günlük ihtiyacı 2000 kcal olan biri için kısıtlama günü yaklaşık <strong>400 kcal</strong> eder, çoğu yetişkinde bu 400 ile 600 kcal arasına düşer. 4:3'ü test eden en büyük çalışma da kısıtlama gününü böyle tanımladı<a href="#ref-8" class="ref" onclick="savePos(this)">8</a>.</p>
 
-      <p>16:8'den farklı olarak burada her gün uygulanmıyor. Kısıtlama günlerinde tamamen aç kalmak yerine çok düşük kalorili besleniyorsun. Bu, tamamen aç kalmaya göre daha sürdürülebilir ve sosyal hayatla daha uyumlu.</p>
+      <p>4:3'ün iki yakın akrabası var. 5:2'de kısıtlama haftada 2 gün sürer, gün aşırı oruçta ise her iki günden biri kısıtlama günüdür<a href="#ref-7" class="ref" onclick="savePos(this)">7</a>. Aşağıdaki araştırmaların bir kısmı bu akrabaları test ediyor, her birinin başında hangi protokolün denendiği yazıyor.</p>
+
+      <p>16:8'den farkı, kısıtlamanın her gün değil haftanın belirli günlerinde olması. Kısıtlama günleri de tamamen aç geçmiyor, küçük öğünler var. Bunun bir nedeni var: kısıtlama günlerinde hiç yemek yenmeyen bir denemede katılımcıların açlık hissi üç hafta boyunca yüksek kaldı ve araştırmacılar kısıtlama gününe küçük bir öğün eklenmesini önerdi<a href="#ref-1" class="ref" onclick="savePos(this)">1</a>.</p>
 
       <div class="info-box note">
         <div class="info-box-title">Temel prensip</div>
-        <p>Kısıtlama günlerinde yaklaşık 500 kcal alırsın. Bu genellikle 1-2 küçük öğün demek. Normal günlerde kalori saymana gerek yok, dengeli ve normal porsiyonlarda yersin.</p>
+        <p>Kısıtlama günlerinde ihtiyacının yaklaşık %20'sini, çoğu kişide 400 ile 600 kcal arasını, 1-2 küçük öğünle alırsın. Normal günlerde kalori saymak gerekmez, ama "dün az yedim" diye porsiyonları büyütmek de kısıtlama günlerinin kazancını geri alır.</p>
       </div>
     </div>
 
@@ -543,19 +536,17 @@
       <div class="section-num">02</div>
       <h2 id="h03">Nasıl çalışır?<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h2>
 
-      <p>4:3'ün metabolik etkisi 16:8'e benzer ama daha yoğundur. Kısıtlama günlerinde beden glikojen (karaciğer ve kaslarda depolanan şeker) depolarını tamamen boşaltır ve uzun süreli yağ yakımı moduna girer. Normal günlerde ise beden toparlanır, kaslar beslenir ve enerji depoları yenilenir.</p>
+      <p>Kilo kaybının kaynağı her diyette aynı: haftalık kalori açığı. 4:3'te bu açık haftaya eşit dağılmaz. 3 gün büyük bir açık verirsin, 4 gün hiç açık vermezsin. Aynı toplam açığı her gün biraz az yiyerek de verebilirsin. 4:3'ü farklı kılan, açığın miktarı değil haftaya dağılış biçimi.</p>
 
-      <p>Bu "dalgalı" yaklaşım bedenin metabolik esnekliğini arttırır: yani bedenin ihtiyaca göre glikoz (kandaki şeker) ve yağ arasında geçiş yapma becerisini güçlendirir. Metabolik esneklik sağlıklı metabolizmanın temel göstergelerinden biri.</p>
+      <p>Bu dağılışın iki olası etkisi var. Biri bedende: kısıtlama günlerinde insülin düşük seyreder ve beden enerjinin daha büyük kısmını depolanmış yağdan karşılamaya başlar<a href="#ref-6" class="ref" onclick="savePos(this)">6</a>. Öteki davranışta: haftanın 4 gününde kalori saymak gerekmez, kurallar basittir. Araştırmalar bugün ikinci etkinin daha belirleyici olduğunu düşündürüyor (bkz. <a href="#h04">Kanıtlar</a>).</p>
 
       <h3 class="sub-heading" id="h11">Kısıtlama gününde ne oluyor?<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
 
-      <p>500 kcal civarında beslendiğinizde beden hızla glikojen depolarını boşaltır. Gerçek açlık olmadığı için stres tepkisi (bedenin zorlanmaya verdiği alarm yanıtı) minimaldır, ama yağ yakımı ve <span class="term">otofaji<span class="term-tip">Hücrelerin eskimiş ya da hasarlı parçalarını ayrıştırıp geri dönüştürdüğü doğal temizlik süreci. Açlık sırasında hızlanır.</span></span> süreçleri aktif şekilde çalışır. Ertesi gün normal yediğinizde beden bu süreçleri durdurur ve yeniden inşaat moduna geçer.</p>
+      <p>Gün boyu az yediğinde beden önce kan şekerini ve glikojeni (karaciğer ve kaslarda depolanan şeker) kullanır, sonra yağ yakımının payı artar. Kısıtlama günlerinde hiç yemek yenmeyen 22 günlük bir denemede, 16 normal kilolu yetişkinin yağ yakımı günde <strong>15 gramdan</strong> fazla arttı ve <span class="term">açlık insülini<span class="term-tip">Aç karnına ölçülen kandaki insülin düzeyi. Yüksek olması bedenin şekeri işlemekte zorlandığına, yani insülin direncine işaret eder.</span></span> <strong>%57</strong> düştü<a href="#ref-1" class="ref" onclick="savePos(this)">1</a>. O denemede kısıtlama günleri sıfır kaloriliydi ve karşılaştırma grubu yoktu. 4:3'teki küçük öğünlerle etkinin ne kadar olduğu ayrıca ölçülmedi.</p>
 
-      <div class="info-box tip">
-        <div class="info-box-title">4:3'ün kritik avantajı: metabolizma korunuyor</div>
-        <p>Sürekli kalori kısıtlamasında (her gün az ye) beden birkaç hafta içinde metabolizmayı yavaşlatır. Daha az kalori yakarsın, daha çok aç hissedersin. Beden "kıtlık var" diye tasarruf moduna geçer. 4:3'te bu olmuyor. Kısıtlama gününün hemen ardından normal beslenme geliyor. Beden açlık moduna geçmeye fırsat bulamıyor.</p>
-        <p>Heilbronn ve ark.<a href="#ref-1" class="ref" onclick="savePos(this)">1</a> bunu doğrudan ölçmüş: 22 gün boyunca gün aşırı oruç uygulayan katılımcılarda bazal metabolizma hızında (RMR) anlamlı bir düşüş görülmemiş. Buna karşılık <span class="term">açlık insülini<span class="term-tip">Aç karnına ölçülen kandaki insülin düzeyi. Yüksek olması bedenin şekeri işlemekte zorlandığına, yani insülin direncine işaret eder.</span></span> %57 azalmış (P&lt;0.001). Yani beden metabolizmayı yavaşlatmadan yağ yakım moduna geçiyor.</p>
-        <p>Catenacci ve ark.'nın 12 aylık çalışması<a href="#ref-8" class="ref" onclick="savePos(this)">8</a> da bunu destekliyor: 4:3 grubu aynı kalori açığı hedefiyle günlük kısıtlama grubundan %50 daha fazla kilo kaybetmiş (%7.6'ya karşı %5, P=0.040). Bu farkın büyük kısmı metabolizmanın korunmasıyla açıklanıyor.</p>
+      <div class="info-box note">
+        <div class="info-box-title">Metabolizma yavaşlamıyor mu?</div>
+        <p>Uzun süre her gün az yemek, dinlenme metabolizmasını (bedenin hiçbir şey yapmadan harcadığı enerji) bir miktar düşürebilir. Aralıklı kısıtlamanın bu düşüşü önlediği sık duyulan bir iddia, ama kanıtı zayıf. Yukarıdaki 22 günlük denemede dinlenme metabolizması anlamlı biçimde değişmedi<a href="#ref-1" class="ref" onclick="savePos(this)">1</a>. Ancak deneme yalnızca üç hafta sürdü ve her gün az yiyen bir karşılaştırma grubu yoktu, yani "sürekli diyette düşer, bunda düşmez" sonucu bu çalışmadan çıkmıyor. 4:3 için bunu doğrudan ölçen bir çalışma henüz yok.</p>
       </div>
     </div>
 
@@ -564,66 +555,74 @@
     <!-- 03 Faydalari -->
     <div class="section" id="faydalari">
       <div class="section-num">03</div>
-      <h2 id="h04">Araştırma destekli faydaları<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h2>
+      <h2 id="h04">Araştırmalar ne gösteriyor?<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h2>
 
-      <div class="benefit-grid">
-        <div class="benefit-card">
-          <div class="benefit-title">%7.6 kilo kaybı</div>
-          <div class="benefit-desc">12 ayda vücut ağırlığının %7.6'sı. Günlük kısıtlamada bu oran %5. <a href="#ref-8" class="ref" onclick="savePos(this)">8</a></div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-title">%85 daha fazla yağ kaybı</div>
-          <div class="benefit-desc">3 ayda 3.7 kg saf yağ kaybı. Günlük kısıtlamada 2.0 kg. <a href="#ref-3" class="ref" onclick="savePos(this)">3</a></div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-title">İnsülin direncinde 6 kat fark</div>
-          <div class="benefit-desc"><span class="term">HOMA-IR<span class="term-tip">Açlık kan şekeri ve açlık insülininden hesaplanan, insülin direncini gösteren bir ölçüt. Düşmesi, bedenin şekeri daha sağlıklı işlediği anlamına gelir.</span></span>'de %24 düşüş. Günlük kısıtlamada sadece %4. <a href="#ref-2" class="ref" onclick="savePos(this)">2</a></div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-title">%37 daha az bırakma</div>
-          <div class="benefit-desc">Katılımcıların %81'i 12 ayı tamamladı. Günlük kısıtlamada %70. <a href="#ref-8" class="ref" onclick="savePos(this)">8</a></div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-title">Metabolizma hızı korunuyor</div>
-          <div class="benefit-desc">Bazal metabolizma hızında anlamlı düşüş yok. Sürekli diyetlerde metabolizma yavaşlar. <a href="#ref-1" class="ref" onclick="savePos(this)">1</a></div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-title">Kas kaybı yok</div>
-          <div class="benefit-desc">12 haftada 3.6 kg yağ gitti, kas kütlesi yerinde kaldı. Diyetlerin en büyük sorunu burada yok. <a href="#ref-4" class="ref" onclick="savePos(this)">4</a></div>
-        </div>
-      </div>
+      <p>4:3 yeni bir protokol. Onu doğrudan test eden uzun süreli tek büyük çalışma 2025'te yayımlandı. Daha eski ve daha çok çalışma, aynı mantıkla işleyen akrabaları 5:2 ve gün aşırı oruç üzerine. Bu bölüm önce 4:3'ün kendi kanıtını, sonra akrabalardan öğrenilenleri ve bunların 4:3 için ne anlama geldiğini anlatıyor.</p>
 
       <div class="info-box note">
         <div class="info-box-title">P değeri nedir?</div>
-        <p>Aşağıdaki çalışmalarda P değerleri göreceksiniz. P değeri bir sonucun tesadüf olma ihtimalini gösterir. P=0.001 demek sonucun şans eseri çıkma olasılığı binde bir. Bilimde P&lt;0.05 (%5'in altı) anlamlı kabul edilir. P ne kadar küçükse sonuç o kadar güvenilir.</p>
+        <p>Aşağıdaki çalışmalarda P değerleri geçiyor. P değeri şunu sorar: gruplar arasında gerçekte hiçbir fark olmasaydı, yalnızca şans eseri en az bu kadar büyük bir fark görme olasılığı ne olurdu? P=0,04, böyle bir sonucun fark yokken yüzde 4 ihtimalle çıkacağı demek. Bilimde genellikle 0,05'in altı "anlamlı" sayılır. P değeri farkın ne kadar büyük ya da önemli olduğunu söylemez: anlamlı bir fark küçük de olabilir.</p>
+      </div>
+
+      <h3 class="sub-heading" id="h16">4:3'ün kendi kanıtı<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
+
+      <div class="experiment">
+        <div class="experiment-title"><span class="proto">4:3</span>Catenacci ve ark., 2025 · Annals of Internal Medicine <a href="#ref-8" class="ref" onclick="savePos(this)">8</a></div>
+        <p>165 fazla kilolu ya da obez yetişkin 12 ay boyunca izlendi. İki grubun haftalık kalori açığı hedefi aynıydı. Bir grup her gün biraz az yedi, öteki haftada 3 gün ihtiyacının %20'sini yedi ve 4 gün normal beslendi. İki gruba da aynı yoğun destek verildi: grup görüşmeleri, beslenme eğitimi ve haftada 300 dakika egzersiz hedefi.</p>
+        <p>12 ayın sonunda 4:3 grubu vücut ağırlığının ortalama <strong>%7,6</strong>'sını, günlük kısıtlama grubu <strong>%5,0</strong>'ını kaybetti. Fark <strong>2,89 kg</strong> (P=0,040). Araştırmacılar farkı metabolizmaya değil uyuma bağlıyor: iki grup da hedeflenen açığın altında kaldı, ama 4:3 grubu hedefe daha çok yaklaştı.</p>
+        <p class="means"><strong>4:3 için anlamı:</strong> doğrudan kanıt bu. Fark gerçek ama mütevazı, tek bir çalışmadan geliyor ve katılımcılar yoğun destek aldı. Destek olmadan aynı sonucun çıkıp çıkmayacağı bilinmiyor.</p>
+      </div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 340 104" role="img" aria-label="Yatay çubuk grafik, 12 ayda kaybedilen vücut ağırlığı yüzdesi: 4:3 grubunda yüzde 7,6, her gün kalori kısıtlayan grupta yüzde 5,0.">
+          <text x="0" y="14" class="t-dim">4:3 (haftada 3 kısıtlama günü)</text>
+          <path d="M0 22H224Q228 22 228 26V38Q228 42 224 42H0Z" class="m-acc"/>
+          <text x="236" y="37" class="t-strong">%7,6</text>
+
+          <text x="0" y="72" class="t-dim">Her gün kalori kısıtlaması</text>
+          <path d="M0.75 80.75H146Q149.25 80.75 149.25 84V96Q149.25 99.25 146 99.25H0.75Z" class="m-ctx"/>
+          <text x="158" y="95" class="t-strong">%5,0</text>
+        </svg>
+        <figcaption>12 ayda kaybedilen vücut ağırlığı. Fark 2,89 kg.<span class="fig-src">Grup ortalamaları. İki gruba aynı haftalık açık hedefi ve aynı destek verildi. Kaynak <a href="#ref-8" onclick="savePos(this)">8</a></span></figcaption>
+      </figure>
+
+      <h3 class="sub-heading" id="h17">Akraba protokollerden öğrenilenler<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
+
+      <p>5:2 ve gün aşırı oruç, 4:3 ile aynı fikre dayanıyor: belirli günlerde sıkı, diğer günlerde serbest. Bu yüzden sonuçları 4:3'ün nasıl işleyebileceğine dair ipucu verir. Ama birebir aktarılamaz, çünkü kısıtlama günlerinin sayısı ve o günlerde yenen miktar farklı.</p>
+
+      <div class="experiment">
+        <div class="experiment-title"><span class="proto">5:2</span>Harvie ve ark., 2011 · International Journal of Obesity <a href="#ref-2" class="ref" onclick="savePos(this)">2</a></div>
+        <p>107 fazla kilolu kadın 6 ay izlendi. Bir grup haftada 2 gün yaklaşık 540 kcal yedi, öteki her gün biraz az. İki grubun toplam kalori kısıtlaması aynıydı. Kilo kaybı benzer çıktı: 5:2 grubunda <strong>6,4 kg</strong>, günlük kısıtlamada <strong>5,6 kg</strong>, fark anlamlı değil. <span class="term">İnsülin direnci<span class="term-tip">Hücrelerin insüline zayıf yanıt vermesi. Beden kan şekerini düşürmek için daha fazla insülin salgılamak zorunda kalır.</span></span> 5:2 grubunda biraz daha fazla azaldı (P=0,04), araştırmacılar bu farkı küçük buldu.</p>
+        <p class="means"><strong>4:3 için anlamı:</strong> haftalık toplam kısıtlama aynı olduğunda kilo kaybı da büyük ölçüde aynı. Aralıklı düzenin kendine özgü bir üstünlüğü varsa küçük.</p>
       </div>
 
       <div class="experiment">
-        <div class="experiment-title">Catenacci ve ark., 2025 — Annals of Internal Medicine <a href="#ref-8" class="ref" onclick="savePos(this)">8</a></div>
-        <p>165 yetişkin, 12 ay. İki gruba aynı haftalık kalori açığı hedefi verildi. Bir grup her gün kalori kıstı, diğer grup haftada 3 gün çok düşük kalorili yedi, 4 gün normal. 12 ay sonra: 4:3 grubu vücut ağırlığının ortalama %7.6'sını kaybetti (7.7 kg), günlük kısıtlama grubu %5'ini (4.8 kg). Aradaki fark 2.89 kg (P=0.040). Çalışmayı bırakan katılımcı oranı 4:3'te %19, günlük kısıtlamada %30. Hedef kilo kaybına (%5+) ulaşma oranı: 4:3'te %58, günlük kısıtlamada %47.</p>
+        <div class="experiment-title"><span class="proto">5:2, düşük karbonhidrat</span>Harvie ve ark., 2013 · British Journal of Nutrition <a href="#ref-3" class="ref" onclick="savePos(this)">3</a></div>
+        <p>115 fazla kilolu kadın 3 ay izlendi. Aralıklı gruplar haftada 2 gün yaklaşık 600-650 kcal yedi ve o günlerde karbonhidratı 40 gramın altında tuttu. Karşı grup her gün yaklaşık 1430 kcal yedi. Yağ kaybı aralıklı grupta <strong>3,7 kg</strong>, günlük kısıtlamada <strong>2,0 kg</strong> oldu (P=0,007). İnsülin direnci de aralıklı grupta daha çok azaldı.</p>
+        <p class="means"><strong>4:3 için anlamı:</strong> kısıtlama günlerinin düşük karbonhidratlı olması da sonuca katkı yapmış olabilir. Hangisinin ne kadar katkı yaptığı bu çalışmadan ayrılamıyor.</p>
       </div>
 
       <div class="experiment">
-        <div class="experiment-title">Harvie ve ark., 2011 — International Journal of Obesity <a href="#ref-2" class="ref" onclick="savePos(this)">2</a></div>
-        <p>107 kadın, 6 ay. Haftada 2 gün kısıtlama (5:2) ile günlük kalori kısıtlaması karşılaştırıldı. Aynı toplam kalori açığına rağmen insülin direnci (HOMA-IR) sonuçları çarpıcı biçimde farklıydı: aralıklı oruç grubunda %24 düşüş, günlük kısıtlama grubunda sadece %4 (P=0.001). Kilo kaybı benzer (6.4 kg vs 5.6 kg), ama metabolik iyileşme 6 kat daha güçlü.</p>
+        <div class="experiment-title"><span class="proto">Gün aşırı, sıfır kalori</span>Heilbronn ve ark., 2005 · American Journal of Clinical Nutrition <a href="#ref-1" class="ref" onclick="savePos(this)">1</a></div>
+        <p>16 normal kilolu yetişkin 22 gün boyunca bir gün hiç yemedi, ertesi gün serbest yedi. Karşılaştırma grubu yoktu. Açlık insülini <strong>%57</strong> düştü (P&lt;0,001), yağ yakımı günde 15 gramdan fazla arttı, dinlenme metabolizması anlamlı biçimde değişmedi. Ama açlık hissi ilk günden yükseldi ve deneme boyunca düşmedi.</p>
+        <p class="means"><strong>4:3 için anlamı:</strong> kısıtlama gününü tamamen boş geçirmek zor. 4:3'teki küçük öğünlerin gerekçesi bu.</p>
       </div>
 
       <div class="experiment">
-        <div class="experiment-title">Harvie ve ark., 2013 — British Journal of Nutrition <a href="#ref-3" class="ref" onclick="savePos(this)">3</a></div>
-        <p>115 kadın, 3 ay. Haftada 2 gün kısıtlama vs günlük kısıtlama. Yağ kaybı: aralıklı oruç grubunda 3.7 kg, günlük kısıtlamada 2.0 kg (P=0.007). Hedef kilo kaybına (%5+) ulaşan katılımcı oranı: aralıklı oruçta %65, günlük kısıtlamada %40. Açlık insülini aralıklı oruçta anlamlı biçimde düştü (43.2'den 34.8 pmol/L'ye, P=0.017), günlük kısıtlamada neredeyse değişmedi.</p>
+        <div class="experiment-title"><span class="proto">Gün aşırı, %25 enerji</span>Varady ve ark., 2013 · Nutrition Journal <a href="#ref-4" class="ref" onclick="savePos(this)">4</a></div>
+        <p>32 normal ya da fazla kilolu yetişkin 12 hafta izlendi ve hiç diyet yapmayan bir grupla karşılaştırıldı. Kısıtlama günlerinde ihtiyacın %25'i yendi, 4:3'teki küçük öğünlere yakın bir miktar. Ortalama <strong>5,2 kg</strong> verildi, bunun 3,6 kg'ı yağdı. Yağsız kütle (kas, kemik ve su toplamı) değişmedi, trigliserit (kandaki yağ) %20 düştü.</p>
+        <p class="means"><strong>4:3 için anlamı:</strong> küçük öğünlü kısıtlama günleriyle yağsız kütleyi koruyarak yağ kaybı mümkün. Ama günlük diyetle değil diyetsiz bir grupla karşılaştırıldığı için "daha iyi" olduğunu göstermez.</p>
       </div>
 
       <div class="experiment">
-        <div class="experiment-title">Heilbronn ve ark., 2005 — American Journal of Clinical Nutrition <a href="#ref-1" class="ref" onclick="savePos(this)">1</a></div>
-        <p>16 katılımcı, 22 gün, gün aşırı oruç. Kritik bulgu: bazal metabolizma hızında (RMR) anlamlı bir düşüş görülmedi. Sürekli kalori kısıtlamasında metabolizmanın yavaşlaması en büyük sorunken, aralıklı oruçta bu sorun ortaya çıkmıyor. Açlık insülini %57 düştü (P&lt;0.001). Yağ oksidasyonu (depolanan yağın yakılması) günde 15 gramın üzerinde arttı.</p>
+        <div class="experiment-title"><span class="proto">Gün aşırı, 1 yıl</span>Trepanowski ve ark., 2017 · JAMA Internal Medicine <a href="#ref-5" class="ref" onclick="savePos(this)">5</a></div>
+        <p>100 obez yetişkin üç gruba ayrıldı: gün aşırı oruç, her gün biraz az yemek ve diyet yapmayan kontrol. Bir yılın sonunda iki diyet grubu benzer miktarda kilo vermişti. Araştırmacılar gün aşırı orucun günlük kısıtlamadan üstün olmadığı sonucuna vardı. Çalışmayı bırakanlar en çok gün aşırı oruç grubundaydı: <strong>%38</strong>, günlük kısıtlamada <strong>%29</strong>.</p>
+        <p class="means"><strong>4:3 için anlamı:</strong> aralıklı bir düzen kendiliğinden daha iyi sonuç vermiyor. Kısıtlama günleri sıklaştıkça bırakmak da kolaylaşabiliyor.</p>
       </div>
 
-      <div class="experiment">
-        <div class="experiment-title">Varady ve ark., 2013 — Nutrition Journal <a href="#ref-4" class="ref" onclick="savePos(this)">4</a></div>
-        <p>32 kişi, 12 hafta, gün aşırı oruç. 5.2 kg kilo kaybı (%6.5). Önemli ayrıntı: kaybedilen 3.6 kg saf yağ kütlesiydi, yağsız kütle (kas) korundu. Trigliserit (kandaki yağ) %20 düştü (P&lt;0.05). <span class="term">LDL<span class="term-tip">Halk arasında "kötü kolesterol" olarak bilinen kolesterol türü. Damar duvarlarında birikerek kalp-damar hastalığı riskini artırabilir.</span></span> partikül boyutu büyüdü (P&lt;0.01), bu kalp-damar sağlığı için olumlu bir gösterge.</p>
-      </div>
+      <h3 class="sub-heading" id="h18">Bütün tablo<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
 
-      <p>Beş farklı araştırma grubunun sonuçları aynı tabloya işaret ediyor: aralıklı kısıtlama, günlük kısıtlamayla aynı kalori açığında daha iyi sonuç veriyor. İki temel mekanizma var. Birincisi metabolik: beden sürekli kıtlık yerine dalgalı bir sinyal alıyor, bu yüzden metabolizmayı yavaşlatmıyor. İkincisi davranışsal: "her gün biraz az ye" sürekli irade gerektiriyor, her öğünde bir karar veriyorsun. "3 gün kısıtla, 4 gün normal ye" ise kararı bir kere verip devam etmek. Karar yorgunluğu (gün boyu tekrar tekrar karar vermenin yıprattığı zihinsel hâl) düşüyor, uyum artıyor.</p>
+      <p>Aralıklı ve sürekli kısıtlamayı karşılaştıran ve 8 ile 24 hafta süren 11 çalışmayı bir araya getiren bir meta-analiz, kilo kaybında anlamlı bir fark bulmadı<a href="#ref-9" class="ref" onclick="savePos(this)">9</a>. Yani 4:3'ün metabolik bir sihri yok, kilo haftalık kalori açığından gidiyor. Catenacci çalışmasındaki üstünlük büyük ihtimalle davranışsal: bazı kişiler için her gün her öğünde dikkat etmek yerine haftada 3 gün sıkı, 4 gün rahat olmak daha kolay. Uzun vadede işe yarayan, sürdürebildiğin düzendir. 4:3 bu yüzden herkes için en iyi yöntem değil, bazı kişiler için sürdürülebilir bir seçenek.</p>
     </div>
 
     <div class="section-divider"></div>
@@ -633,7 +632,7 @@
       <div class="section-num">04</div>
       <h2 id="h05">Diğer yöntemlerle karşılaştırma<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h2>
 
-      <p>4:3'ü en çok sorulan diğer yöntemlerle karşılaştıralım. Tablodaki rakamlar doğrudan araştırma sonuçlarından alınmıştır.</p>
+      <p>4:3'ü en çok sorulan diğer yöntemlerle karşılaştıralım. Son satır araştırma sonucu, üstündeki satırlar ise protokollerin ne gerektirdiğine dair bir değerlendirme.</p>
 
       <div style="overflow-x: auto; margin: 1.5rem 0; border-radius: 8px;">
         <table class="compare-table" style="min-width: 640px; margin: 0;">
@@ -649,45 +648,17 @@
           <tbody>
             <tr>
               <td><strong>Ne yapıyorsun?</strong></td>
-              <td>Haftada 3 gün ~500 kcal</td>
-              <td>Haftada 2 gün ~500 kcal</td>
-              <td>Her gün 8 saatte ye</td>
-              <td>Her gün daha az ye</td>
+              <td>Haftada 3 gün ihtiyacın ~%20'si</td>
+              <td>Haftada 2 gün ~500-600 kcal</td>
+              <td>Her gün 8 saat içinde ye</td>
+              <td>Her gün biraz daha az ye</td>
             </tr>
             <tr>
-              <td><strong>Kilo kaybı</strong></td>
-              <td>%7.6 (12 ay)</td>
-              <td>%5-6 (6 ay)</td>
-              <td>%3-5 (12 hafta)</td>
-              <td>%5 (12 ay)</td>
-            </tr>
-            <tr>
-              <td><strong>Kas korunumu</strong></td>
-              <td>Yüksek</td>
-              <td>Yüksek</td>
-              <td>Orta</td>
-              <td>Düşük</td>
-            </tr>
-            <tr>
-              <td><strong>Metabolizma yavaşlar mı?</strong></td>
-              <td>Hayır</td>
-              <td>Hayır</td>
-              <td>Kısmen</td>
-              <td>Evet</td>
-            </tr>
-            <tr>
-              <td><strong>Bırakma oranı</strong></td>
-              <td>%19</td>
-              <td>~%20</td>
-              <td>~%15</td>
-              <td>%30</td>
-            </tr>
-            <tr>
-              <td><strong>Zorluk</strong></td>
-              <td>Zor</td>
-              <td>Orta</td>
-              <td>Kolay</td>
-              <td>Kolay ama monoton</td>
+              <td><strong>Kalori saymak</strong></td>
+              <td>Yalnız kısıtlama günlerinde</td>
+              <td>Yalnız kısıtlama günlerinde</td>
+              <td>Gerekmez</td>
+              <td>Her gün</td>
             </tr>
             <tr>
               <td><strong>Esneklik</strong></td>
@@ -696,19 +667,33 @@
               <td>Yeme saatleri sabit</td>
               <td>Her öğün kontrollü</td>
             </tr>
+            <tr>
+              <td><strong>Zorluk</strong></td>
+              <td>Orta-ileri</td>
+              <td>Orta</td>
+              <td>Kolay</td>
+              <td>Orta, sürekli dikkat ister</td>
+            </tr>
+            <tr>
+              <td><strong>Günlük kısıtlamaya karşı kilo kaybı</strong></td>
+              <td>12 ayda 2,89 kg fazla, tek çalışma<a href="#ref-8" class="ref" onclick="savePos(this)">8</a></td>
+              <td>6 ayda benzer<a href="#ref-2" class="ref" onclick="savePos(this)">2</a></td>
+              <td><a href="guide-intermittent-16-8.html">16:8 rehberinde</a></td>
+              <td>Karşılaştırma ölçütü</td>
+            </tr>
           </tbody>
         </table>
       </div>
 
-      <p>4:3 ve 5:2 aynı mantıkla çalışıyor: belirli günlerde kısıtla, diğer günlerde normal ye. 4:3 haftada bir ekstra kısıtlama günü ekleyerek daha güçlü kilo kaybı sağlıyor. 5:2 ise neredeyse aynı metabolik faydaları daha az zorlukla veriyor. Aralarındaki fark büyük değil, asıl fark ikisinin de günlük kısıtlamadan çok daha iyi çalışması.</p>
+      <p>4:3 ve 5:2 aynı mantıkla çalışıyor: belirli günlerde kısıtla, diğer günlerde normal ye. 4:3 haftaya bir kısıtlama günü daha ekler, bu yüzden haftalık açık daha büyüktür ama tutturması da daha zordur. İkisini doğrudan karşılaştıran uzun bir çalışma henüz yok. Hangisinin sana uygun olduğunu belirleyen, büyük ihtimalle hangisini aylarca sürdürebileceğin.</p>
 
       <h3 class="sub-heading" id="h12">Peki ya ketojenik diyet?<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
 
-      <p>Keto diyetle doğrudan karşılaştırma yapan büyük ölçekli bir çalışma henüz yok. Ancak temel farklar net: keto tüm karbonhidratları kısıtlar, 4:3 ise sadece belirli günlerde kaloriyi kısıtlar. Normal günlerinde ekmek, meyve, pilav yiyebilirsin. Keto'da bunların hiçbiri yok. Uzun vadeli sürdürülebilirlik açısından 4:3'ün avantajı büyük, çünkü hiçbir besin grubunu tamamen yasaklamıyor.</p>
+      <p><span class="term">Ketojenik (keto) diyetle<span class="term-tip">Karbonhidratı çok düşük tutup yağı artıran beslenme biçimi. Beden şeker yerine yağı yakacak şekilde ketoz adı verilen bir moda geçer.</span></span> doğrudan karşılaştırma yapan büyük ölçekli bir çalışma henüz yok. Ancak temel farklar net: keto tüm karbonhidratları kısıtlar, 4:3 ise sadece belirli günlerde kaloriyi kısıtlar. Normal günlerinde ekmek, meyve, pilav yiyebilirsin. Keto'da bunlar her gün sınırlı. Hangisinin daha kolay sürdürüleceği kişiden kişiye değişir: 4:3 hiçbir besin grubunu yasaklamaz, keto ise her gün aynı kuralı uygular.</p>
 
       <div class="info-box note">
         <div class="info-box-title">Hangisini seçmeliyim?</div>
-        <p>Daha önce aralıklı oruç denemediysen 16:8 ile başla. 16:8'e alıştıktan sonra 5:2'ye, ardından 4:3'e geçebilirsin. İkisini birlikte de uygulayabilirsin: normal günlerde 16:8, kısıtlama günlerinde düşük kalori. <span class="term">Ketojenik diyet<span class="term-tip">Karbonhidratı çok düşük tutup yağı artıran beslenme biçimi. Beden şeker yerine yağı yakacak şekilde ketoz adı verilen bir moda geçer.</span></span> ise tamamen farklı bir yaklaşım; besin grubu kısıtlaması istemiyorsan aralıklı oruç modelleri daha esnek bir alternatif.</p>
+        <p>Daha önce aralıklı oruç denemediysen 16:8 ile başla. 16:8'e alıştıktan sonra 5:2'ye, ardından 4:3'e geçebilirsin. İkisini birlikte de uygulayabilirsin: normal günlerde 16:8, kısıtlama günlerinde düşük kalori. Ketojenik diyet ise tamamen farklı bir yaklaşım. Bir besin grubunu kısıtlamak istemiyorsan aralıklı oruç modelleri daha esnek bir alternatif.</p>
       </div>
     </div>
 
@@ -720,10 +705,10 @@
       <h2 id="h06">Nasıl başlanır?<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h2>
 
       <ol class="step-list">
-        <li><span><strong>Öncelikle 16:8'i dene.</strong> Eğer 16:8'i hiç denemediysen, önce 2-3 hafta 16:8 uygula. Bu bedenini aralıklı oruca hazırlar.</span></li>
+        <li><span><strong>Öncelikle 16:8'i dene.</strong> Eğer 16:8'i hiç denemediysen, önce 2-3 hafta 16:8 uygula. Uzun açlık aralıklarına alışmak için kolay bir başlangıç.</span></li>
         <li><span><strong>5:2 ile başla.</strong> Haftada sadece 2 gün kısıtlama yap, 5 gün normal ye. 2-3 hafta sonra rahat hissedersen 4:3'e geç.</span></li>
-        <li><span><strong>Kısıtlama günlerini planla.</strong> Art arda 2 kısıtlama günü koyma. Sal-Per-Cmt veya Pzt-Çar-Cum gibi eşit aralıklı dağıtımlar ideal.</span></li>
-        <li><span><strong>500 kcal'i akıllı kullan.</strong> Protein ağırlıklı, lifli yiyeceklere odaklan. Bunlar tok tutar. Şekeri ve işlenmiş karbonhidratı minimumda tut.</span></li>
+        <li><span><strong>Kısıtlama günlerini planla.</strong> Art arda 2 kısıtlama günü koyma, 4:3 çalışmasında da günler ardışık değildi<a href="#ref-8" class="ref" onclick="savePos(this)">8</a>. Sal-Per-Cmt veya Pzt-Çar-Cum gibi eşit aralıklı dağıtımlar ideal.</span></li>
+        <li><span><strong>Kısıtlama gününün kalorisini akıllı kullan.</strong> Protein ağırlıklı, lifli yiyeceklere odaklan. Bunlar tok tutar. Şekeri ve işlenmiş karbonhidratı en azda tut.</span></li>
         <li><span><strong>Normal günlerde aşırıya kaçma.</strong> "Dün aç kaldım, bugün telafi edeyim" düşüncesine düşme. Normal porsiyonlarda, dengeli ye.</span></li>
       </ol>
 
@@ -740,7 +725,7 @@
       <div class="section-num">06</div>
       <h2 id="h07">Örnek haftalık program<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h2>
 
-      <h3 class="sub-heading" id="h13">Kısıtlama günü (~500 kcal)<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
+      <h3 class="sub-heading" id="h13">Kısıtlama günü (~500 kcal örneği)<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
 
       <div class="meal-table-wrapper">
         <table class="meal-table">
@@ -773,7 +758,9 @@
 
       <h3 class="sub-heading" id="h14">Normal gün<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
 
-      <p>Normal günlerde özel bir kısıtlama yok. Dengeli beslen, yeterli protein al, sebze ve meyve tüket. Kalori saymana gerek yok. Normal porsiyonlarda 2-3 öğün ye.</p>
+      <p>Örnekteki toplam yaklaşık 500 kcal. Kendi kısıtlama günün ihtiyacına göre biraz daha az ya da fazla olabilir (bkz. <a href="#h09">Sık sorulan sorular</a>).</p>
+
+      <p>Normal günlerde özel bir kısıtlama yok. Dengeli beslen, yeterli protein al, sebze ve meyve tüket. Kalori saymana gerek yok, ama porsiyonları büyütme. Normal porsiyonlarda 2-3 öğün ye.</p>
     </div>
 
     <div class="section-divider"></div>
@@ -791,12 +778,12 @@
       <h3 class="sub-heading" id="h15">Kısıtlama günlerinde dikkat<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
 
       <ul class="checklist">
-        <li class="caution"><strong>Yoğun egzersiz yapma.</strong> Kısıtlama günlerinde ağır antrenman yerine hafif yürüyüş veya yoga tercih et.</li>
-        <li class="caution"><strong>Proteini ihmal etme.</strong> 500 kcal'in önemli bir kısmını proteinden al. Kas kaybını önler ve tok tutar.</li>
-        <li class="caution"><strong>Bol su iç.</strong> Kısıtlama günlerinde dehidrasyon (su kaybı) riski daha yüksek. Günde en az 2-3 litre su.</li>
+        <li class="caution"><strong>Ağır antrenmanı normal günlere koy.</strong> Kısıtlama günlerinde hafif yürüyüş veya yoga daha kolay gider. Egzersizi bırakma: 4:3 çalışmasında iki grubun da haftalık egzersiz hedefi vardı.</li>
+        <li class="caution"><strong>Proteini ihmal etme.</strong> Kısıtlama gününün kalorisinin önemli bir kısmını proteinden al. Tok tutar ve yağsız kütleyi korumaya yardım eder.</li>
+        <li class="caution"><strong>Su içmeyi unutma.</strong> Kısıtlama günlerinde yiyeceklerden gelen su da azalır. Susamayı bekleme, gün boyu su iç.</li>
         <li class="caution"><strong>Art arda 2 kısıtlama günü koyma.</strong> Araya mutlaka normal gün koy.</li>
-        <li><strong>Uykuna dikkat et.</strong> Çok aç yatmak uyku kalitesini bozabilir. Akşam öğününü yatmadan 2-3 saat önce ye.</li>
-        <li><strong>Kan değerlerini takip et.</strong> 4:3'e başladıktan 2-3 ay sonra kan tahlili yaptır. Özellikle açlık şekeri (aç karnına ölçülen kan şekeri), insülin, trigliserit ve LDL kolesterol değerlerini kontrol ettir. Bir araştırmada<a href="#ref-5" class="ref" onclick="savePos(this)">5</a> uzun süreli aralıklı oruç uygulayanlarda LDL kolesterolde hafif yükselme gözlenmiş. Doktorunla birlikte takip et.</li>
+        <li><strong>Uykuna dikkat et.</strong> Bazı kişiler çok aç yatınca uykuya dalmakta zorlanır. Akşam öğününü yatmadan 2-3 saat önce ye.</li>
+        <li><strong>Kan değerlerini takip et.</strong> 4:3'e başladıktan 2-3 ay sonra kan tahlili yaptır. Özellikle açlık şekeri (aç karnına ölçülen kan şekeri), insülin, trigliserit ve <span class="term">LDL<span class="term-tip">Halk arasında "kötü kolesterol" olarak bilinen kolesterol türü. Damar duvarlarında birikerek kalp-damar hastalığı riskini artırabilir.</span></span> kolesterol değerlerini kontrol ettir. Bir yıllık gün aşırı oruç çalışmasında 12. ayda LDL kolesterol, günlük kısıtlama grubuna göre <strong>11,5 mg/dL</strong> daha yüksek çıktı<a href="#ref-5" class="ref" onclick="savePos(this)">5</a>. 4:3'te aynı şeyin olup olmadığı bilinmiyor. Doktorunla birlikte takip et.</li>
       </ul>
     </div>
 
@@ -810,11 +797,11 @@
       <div class="faq-list">
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
-            500 kcal'i nasıl hesaplarım?
+            Kısıtlama günü kalorimi nasıl hesaplarım?
             <span class="faq-arrow">&#9654;</span>
           </button>
           <div class="faq-answer">
-            <div class="faq-answer-inner">Protein ağırlıklı basit yiyecekler seç. 2 haşlama yumurta (~140 kcal), 150g tavuk göğsü (~165 kcal), 1 kase sebze çorbası (~100 kcal), bol salata (~50-80 kcal). Paketli gıdalarda besin değeri etiketlerini oku. Kalori takip uygulaması (MyFitnessPal gibi) ilk birkaç gün yardımcı olabilir.</div>
+            <div class="faq-answer-inner">Önce günlük enerji ihtiyacını bul (çevrimiçi enerji ihtiyacı hesaplayıcıları yaş, boy, kilo ve hareket düzeyinden tahmin eder), sonra 0,2 ile çarp. İhtiyacın 2000 kcal ise kısıtlama günün yaklaşık 400 kcal, 2500 kcal ise 500 kcal. Öğünleri kurarken protein ağırlıklı basit yiyecekler seç. 2 haşlama yumurta (~140 kcal), 150g tavuk göğsü (~165 kcal), 1 kase sebze çorbası (~100 kcal), bol salata (~50-80 kcal). Paketli gıdalarda besin değeri etiketlerini oku. Kalori takip uygulaması (MyFitnessPal gibi) ilk birkaç gün yardımcı olabilir.</div>
           </div>
         </div>
 
@@ -824,7 +811,7 @@
             <span class="faq-arrow">&#9654;</span>
           </button>
           <div class="faq-answer">
-            <div class="faq-answer-inner">Önce 5:2 ile başla (haftada 2 kısıtlama günü). Protein ve lif ağırlıklı yiyecekler seç, bunlar daha uzun tok tutar. Bol su ve sade kahve/çay iç. Öğünlerini geç saatlere kaydır (örneğin 13:00 ve 19:00). Birkaç hafta sonra beden adapte olur ve açlık hissi azalır.</div>
+            <div class="faq-answer-inner">Önce 5:2 ile başla (haftada 2 kısıtlama günü). Protein ve lif ağırlıklı yiyecekler seç, bunlar daha uzun tok tutar. Bol su ve sade kahve/çay iç. Öğünlerini geç saatlere kaydır (örneğin 13:00 ve 19:00). Kısıtlama gününü tamamen boş geçirmeye çalışma: hiç yemek yenmeyen bir denemede açlık hissi üç hafta boyunca yüksek kaldı<a href="#ref-1" class="ref" onclick="savePos(this)">1</a>. Bazı kişilerde açlık birkaç hafta içinde azalır, bazılarında azalmaz. Azalmıyorsa 5:2'ye dönmek de iyi bir seçenek.</div>
           </div>
         </div>
 
@@ -834,7 +821,7 @@
             <span class="faq-arrow">&#9654;</span>
           </button>
           <div class="faq-answer">
-            <div class="faq-answer-inner">Normal porsiyonlarda, dengeli ye. Kalori saymana gerek yok ama "dün aç kaldım, bugün her şeyi yiyeyim" düşüncesine düşme. Araştırmalar 4:3 uygulayan kişilerin normal günlerde doğal olarak biraz daha az yediğini gösteriyor. Bedenini dinle, aç olduğunda ye, doyduğunda dur.</div>
+            <div class="faq-answer-inner">Normal porsiyonlarda, dengeli ye. Kalori saymana gerek yok ama "dün aç kaldım, bugün her şeyi yiyeyim" düşüncesine düşme. 4:3 çalışmasında iki grup da hedeflenen kalori açığının altında kaldı<a href="#ref-8" class="ref" onclick="savePos(this)">8</a>. Normal günlerde büyüyen porsiyonlar bu açığı daha da küçültür. Aç olduğunda ye, doyduğunda dur.</div>
           </div>
         </div>
 
@@ -884,8 +871,9 @@
         <li id="ref-4"><strong>Varady, K.A., et al. (2013).</strong> Alternate day fasting for weight loss in normal weight and overweight subjects: a randomized controlled trial. <em>Nutrition Journal</em>, 12, 146. <a href="https://pubmed.ncbi.nlm.nih.gov/24215592/" target="_blank" style="color: var(--accent);">Link</a></li>
         <li id="ref-5"><strong>Trepanowski, J.F., et al. (2017).</strong> Effect of alternate-day fasting on weight loss, weight maintenance, and cardioprotection among metabolically healthy obese adults. <em>JAMA Internal Medicine</em>, 177(7), 930-938. <a href="https://pubmed.ncbi.nlm.nih.gov/28459931/" target="_blank" style="color: var(--accent);">Link</a></li>
         <li id="ref-6"><strong>de Cabo, R. & Mattson, M.P. (2019).</strong> Effects of intermittent fasting on health, aging, and disease. <em>NEJM</em>, 381(26), 2541-2551. <a href="https://pubmed.ncbi.nlm.nih.gov/31881139/" target="_blank" style="color: var(--accent);">Link</a></li>
-        <li id="ref-7"><strong>Varady, K.A., et al. (2022).</strong> Clinical application of intermittent fasting for weight loss. <em>Annual Review of Nutrition</em>, 42, 223-245. <a href="https://pubmed.ncbi.nlm.nih.gov/35584814/" target="_blank" style="color: var(--accent);">Link</a></li>
+        <li id="ref-7"><strong>Varady, K.A., et al. (2022).</strong> Clinical application of intermittent fasting for weight loss: progress and future directions. <em>Nature Reviews Endocrinology</em>, 18(5), 309-321. <a href="https://pubmed.ncbi.nlm.nih.gov/35194176/" target="_blank" style="color: var(--accent);">Link</a></li>
         <li id="ref-8"><strong>Catenacci, V.A., et al. (2025).</strong> The effect of 4:3 intermittent fasting on weight loss at 12 months: a randomized clinical trial. <em>Annals of Internal Medicine</em>, 178(5), 634-644. <a href="https://pubmed.ncbi.nlm.nih.gov/40163873/" target="_blank" style="color: var(--accent);">Link</a></li>
+        <li id="ref-9"><strong>Cioffi, I., et al. (2018).</strong> Intermittent versus continuous energy restriction on weight loss and cardiometabolic outcomes: a systematic review and meta-analysis of randomized controlled trials. <em>Journal of Translational Medicine</em>, 16, 371. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6304782/" target="_blank" style="color: var(--accent);">Link</a></li>
       </ol>
     </div>
 
