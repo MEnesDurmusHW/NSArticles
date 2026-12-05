@@ -488,6 +488,7 @@ details.references-collapse > ol {
 
 /* --- Home Logo --- */
 .home-logo {
+  display: block;
   text-align: center;
   padding: 24px 0 40px;
   cursor: pointer;
