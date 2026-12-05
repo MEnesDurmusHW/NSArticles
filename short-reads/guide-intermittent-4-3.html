@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>4:3 Aralıklı Oruç Rehberi — NS Articles</title>
 <meta name="description" content="Haftada 3 gün çok düşük kalori, 4 gün normal beslenme. 4:3 aralıklı oruç nasıl uygulanır ve araştırmalar gerçekte ne gösteriyor?">
-<meta name="word-count" content="2323">
+<meta name="word-count" content="2456">
 <meta name="reading-time" content="11">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NS Articles">
@@ -68,17 +68,11 @@
     overflow: hidden;
   }
 
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=80') center/cover no-repeat;
-    opacity: 0.12;
-    z-index: 0;
-  }
-  [data-theme="dark"] .hero::before { opacity: 0.06; }
-
   .hero > * { position: relative; z-index: 1; }
+
+  .hero-art { width: 112px; height: auto; margin-bottom: 1.4rem; overflow: visible; }
+  .hero-art .ha-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero-art .ha-slice { fill: var(--accent); stroke: none; }
 
   .hero-tag {
     font-size: 0.75rem;
@@ -149,76 +143,12 @@
     color: var(--text);
   }
 
-  .week-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 8px;
-    max-width: 520px;
-    margin: 0 auto;
-  }
-
-  .day-card {
-    border-radius: 10px;
-    padding: 16px 8px;
-    text-align: center;
-    border: 1px solid var(--border);
-    transition: transform 0.2s;
-  }
-
-  .day-card:hover { transform: translateY(-2px); }
-
-  .day-card.normal {
-    background: var(--green-dim);
-    border-color: var(--green);
-  }
-
-  .day-card.fast {
-    background: var(--orange-dim);
-    border-color: var(--orange);
-  }
-
-  .day-name {
-    font-family: var(--sans);
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 6px;
-  }
-
-  .day-card.normal .day-name { color: var(--green); }
-  .day-card.fast .day-name { color: var(--orange); }
-
-  .day-label {
-    font-size: 0.75rem;
-    color: var(--text-dim);
-    line-height: 1.3;
-  }
-
-  .calendar-legend {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    margin-top: 1.5rem;
-    font-size: 0.85rem;
-  }
-
-  .calendar-legend span {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--text-dim);
-  }
-
-  .legend-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    display: inline-block;
-  }
-
-  .legend-dot.normal { background: var(--green); }
-  .legend-dot.fast { background: var(--orange); }
+  .calendar-section .fig { margin: 0; }
+  .calendar-section .fig svg { max-width: 420px; }
+  .fig .wk-base { stroke: var(--divider); stroke-width: 1; fill: none; }
+  .fig .bar-fast { fill: var(--accent); }
+  .fig .bar-daily { fill: var(--surface); stroke: var(--text-dim); stroke-width: 1.5; }
+  .fig .wk-eq { font-weight: 600; fill: var(--accent); }
 
   /* Guide Content */
   .guide {
@@ -249,7 +179,22 @@
 
   /* Experiment boxes */
   .experiment { background: var(--accent-glow); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1.4rem 1.6rem; margin: 1.5rem 0; }
-  .experiment-title { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; }
+  .exp-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: start; list-style: none; }
+  details > .exp-summary { cursor: pointer; }
+  .exp-summary::-webkit-details-marker { display: none; }
+  .exp-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+  .exp-meta { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px;font-family: var(--sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-dim); }
+  .exp-meta .proto { margin-right: 10px; color: var(--accent); }
+  .exp-source { grid-column: 1; font-size: 0.85rem; color: var(--text-dim); line-height: 1.4; }
+  .exp-source a.ref { color: var(--accent); }
+  .exp-big { grid-column: 1; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 0; margin-top: 4px; }
+  .exp-big strong { font-family: var(--serif); font-size: 2.1rem; font-weight: 400; line-height: 1.15; color: var(--accent); }
+  .exp-big span { font-size: 0.95rem; color: var(--text); line-height: 1.4; }
+  .exp-toggle { grid-column: 2; grid-row: 1 / 4; align-self: center; display: flex; align-items: center; gap: 6px; font-family: var(--sans); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-dim); }
+  .exp-toggle svg { width: 16px; height: 16px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s ease; }
+  details.experiment[open] .exp-toggle svg { transform: rotate(180deg); }
+  details.experiment[open] > .exp-summary { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .experiment-open > .exp-summary { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); }
   .experiment p { font-size: 0.95rem; margin-bottom: 0.8rem; text-align: justify; }
   .experiment p:last-child { margin-bottom: 0; }
   .experiment .proto { display: inline-block; margin-right: 8px; padding: 1px 8px; border: 1px solid var(--accent); border-radius: 10px; font-size: 0.7rem; letter-spacing: 0.6px; vertical-align: 1px; }
@@ -308,6 +253,12 @@
   .compare-table th { background: var(--accent-glow); color: var(--accent); font-family: var(--sans); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; padding: 12px 16px; text-align: left; }
   .compare-table td { padding: 10px 16px; border-bottom: 1px solid var(--border); }
   .compare-table tr:last-child td { border-bottom: none; }
+  .compare-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: 8px; }
+  .compare-table { min-width: 640px; margin: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .compare-table td:nth-child(2), .compare-table th:nth-child(2) { background: var(--accent-glow); }
+  .compare-table th:nth-child(2) { color: var(--accent); }
+  .compare-table a:not(.ref) { color: var(--accent); }
 
   /* References */
   .references { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--divider); }
@@ -327,8 +278,28 @@
     .summary-grid { grid-template-columns: repeat(2, 1fr); }
     .hero { min-height: 50vh; padding: 3rem 1.5rem; }
     .guide { padding: 2rem 1.5rem 3rem; }
-    .week-grid { gap: 6px; }
-    .day-card { padding: 12px 4px; }
+    .calendar-section { padding: 2rem 1.2rem 3rem; }
+
+    /* Comparison table becomes one card per protocol (same markup, CSS only) */
+    .compare-wrap { overflow: visible; }
+    .compare-table { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; border: none; border-radius: 0; overflow: visible; font-size: 0.95rem; }
+    .compare-table thead, .compare-table tbody, .compare-table tr { display: contents; }
+    .compare-table th:first-child, .compare-table td:first-child { display: none; }
+    .compare-table tr:nth-child(1) { --r: 1; }
+    .compare-table tr:nth-child(2) { --r: 2; }
+    .compare-table tr:nth-child(3) { --r: 3; }
+    .compare-table tr:nth-child(4) { --r: 4; }
+    .compare-table tr:nth-child(5) { --r: 5; }
+    .compare-table th:nth-child(2), .compare-table td:nth-child(2) { --c: 1; }
+    .compare-table th:nth-child(3), .compare-table td:nth-child(3) { --c: 2; }
+    .compare-table th:nth-child(4), .compare-table td:nth-child(4) { --c: 3; }
+    .compare-table th:nth-child(5), .compare-table td:nth-child(5) { --c: 4; }
+    .compare-table th { order: calc(var(--c) * 10); margin-top: 1.1rem; padding: 12px 16px; font-size: 0.9rem; border: 1px solid var(--border); border-bottom: none; border-radius: 10px 10px 0 0; background: var(--surface); }
+    .compare-table th:nth-child(2) { margin-top: 0; }
+    .compare-table td { order: calc(var(--c) * 10 + var(--r)); padding: 10px 16px; border: 1px solid var(--border); border-top: none; background: var(--surface); }
+    .compare-table td::before { content: attr(data-label); display: block; font-family: var(--sans); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 2px; }
+    .compare-table tr:last-child td { border-bottom: 1px solid var(--border); border-radius: 0 0 10px 10px; }
+    .compare-table th:nth-child(2), .compare-table td:nth-child(2) { background: var(--accent-glow); border-color: var(--accent); }
   }
 
   @media (max-width: 480px) {
@@ -338,14 +309,14 @@
     .hero h1 { font-size: 1.8rem; }
     .guide { padding: 1.5rem 1.2rem 2.5rem; }
     .section h2 { font-size: 1.3rem; }
-    .day-card { padding: 10px 2px; }
-    .day-name { font-size: 0.6rem; }
-    .day-label { font-size: 0.65rem; }
+    .calendar-section { padding: 1.5rem 1rem 2.5rem; }
+    .hero-art { width: 96px; }
+    .exp-toggle-text { display: none; }
+    .exp-big strong { font-size: 1.8rem; }
   }
 
   @media (max-width: 360px) {
     .summary-grid { grid-template-columns: 1fr; }
-    .week-grid { grid-template-columns: repeat(7, 1fr); gap: 4px; }
   }
 </style>
   <script src="../assets/js/highlight.js" defer></script>
@@ -430,6 +401,13 @@
 
   <!-- Hero -->
   <section class="hero">
+    <svg class="hero-art" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+      <path class="ha-line" d="M16 18V32Q16 38 22 38Q28 38 28 32V18M22 18V82"/>
+      <circle class="ha-line" cx="60" cy="50" r="34"/>
+      <circle class="ha-line" cx="60" cy="50" r="24"/>
+      <path class="ha-slice" d="M60 50L60 26A24 24 0 0 1 82.82 42.58Z"/>
+      <path class="ha-line" d="M98 82V18Q108 28 108 46H98"/>
+    </svg>
     <p class="hero-tag">Pratik Rehber</p>
     <h1>4:3 Aralıklı Oruç <em>Rehberi</em></h1>
     <p class="hero-desc">Haftada 3 gün çok düşük kalori, 4 gün normal beslenme. Nasıl uygulanır ve araştırmalar gerçekte ne gösteriyor?</p>
@@ -462,47 +440,79 @@
   <!-- Week Calendar -->
   <section class="calendar-section">
     <h2 id="h01">Örnek Haftalık Takvim<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h2>
-    <div class="week-grid">
-      <div class="day-card normal">
-
-        <div class="day-name">Pzt</div>
-        <div class="day-label">Normal</div>
-      </div>
-      <div class="day-card fast">
-
-        <div class="day-name">Sal</div>
-        <div class="day-label">~%20</div>
-      </div>
-      <div class="day-card normal">
-
-        <div class="day-name">Çar</div>
-        <div class="day-label">Normal</div>
-      </div>
-      <div class="day-card fast">
-
-        <div class="day-name">Per</div>
-        <div class="day-label">~%20</div>
-      </div>
-      <div class="day-card normal">
-
-        <div class="day-name">Cum</div>
-        <div class="day-label">Normal</div>
-      </div>
-      <div class="day-card fast">
-
-        <div class="day-name">Cmt</div>
-        <div class="day-label">~%20</div>
-      </div>
-      <div class="day-card normal">
-
-        <div class="day-name">Paz</div>
-        <div class="day-label">Normal</div>
-      </div>
-    </div>
-    <div class="calendar-legend">
-      <span><span class="legend-dot normal"></span>Normal beslenme</span>
-      <span><span class="legend-dot fast"></span>Kısıtlama (ihtiyacın ~%20'si)</span>
-    </div>
+    <figure class="fig" id="week-fig">
+      <svg viewBox="0 0 340 252" role="img" aria-label="Haftalık kalori açığı şeması. Üst satır, 4:3: salı, perşembe ve cumartesi günleri büyük açık, diğer dört gün normal beslenme ve açık yok. Alt satır, her gün kalori kısıtlaması: yedi günün her birinde eşit küçük açık. İki satırın haftalık toplam açığı aynı.">
+        <g data-row="43">
+          <text x="0" y="14" class="t-dim">4:3 (haftada 3 kısıtlama günü)</text>
+          <line x1="0" y1="82" x2="340" y2="82" class="wk-base"/>
+          <g data-day="1" data-kind="normal">
+            <text x="26" y="100" text-anchor="middle" class="t-strong">Pzt</text>
+            <text x="26" y="115" text-anchor="middle" class="t-dim">Normal</text>
+          </g>
+          <g data-day="2" data-kind="fast">
+            <path d="M60 82V38Q60 34 64 34H84Q88 34 88 38V82Z" class="bar-fast"/>
+            <text x="74" y="100" text-anchor="middle" class="t-strong">Sal</text>
+            <text x="74" y="115" text-anchor="middle" class="t-dim">~%20</text>
+          </g>
+          <g data-day="3" data-kind="normal">
+            <text x="122" y="100" text-anchor="middle" class="t-strong">Çar</text>
+            <text x="122" y="115" text-anchor="middle" class="t-dim">Normal</text>
+          </g>
+          <g data-day="4" data-kind="fast">
+            <path d="M156 82V38Q156 34 160 34H180Q184 34 184 38V82Z" class="bar-fast"/>
+            <text x="170" y="100" text-anchor="middle" class="t-strong">Per</text>
+            <text x="170" y="115" text-anchor="middle" class="t-dim">~%20</text>
+          </g>
+          <g data-day="5" data-kind="normal">
+            <text x="218" y="100" text-anchor="middle" class="t-strong">Cum</text>
+            <text x="218" y="115" text-anchor="middle" class="t-dim">Normal</text>
+          </g>
+          <g data-day="6" data-kind="fast">
+            <path d="M252 82V38Q252 34 256 34H276Q280 34 280 38V82Z" class="bar-fast"/>
+            <text x="266" y="100" text-anchor="middle" class="t-strong">Cmt</text>
+            <text x="266" y="115" text-anchor="middle" class="t-dim">~%20</text>
+          </g>
+          <g data-day="7" data-kind="normal">
+            <text x="314" y="100" text-anchor="middle" class="t-strong">Paz</text>
+            <text x="314" y="115" text-anchor="middle" class="t-dim">Normal</text>
+          </g>
+        </g>
+        <g data-row="daily">
+          <text x="0" y="150" class="t-dim">Her gün kalori kısıtlaması</text>
+          <line x1="0" y1="190" x2="340" y2="190" class="wk-base"/>
+          <g data-day="1">
+            <path d="M12.75 190V173.4Q12.75 169.4 16.75 169.4H35.25Q39.25 169.4 39.25 173.4V190Z" class="bar-daily"/>
+            <text x="26" y="208" text-anchor="middle" class="t-strong">Pzt</text>
+          </g>
+          <g data-day="2">
+            <path d="M60.75 190V173.4Q60.75 169.4 64.75 169.4H83.25Q87.25 169.4 87.25 173.4V190Z" class="bar-daily"/>
+            <text x="74" y="208" text-anchor="middle" class="t-strong">Sal</text>
+          </g>
+          <g data-day="3">
+            <path d="M108.75 190V173.4Q108.75 169.4 112.75 169.4H131.25Q135.25 169.4 135.25 173.4V190Z" class="bar-daily"/>
+            <text x="122" y="208" text-anchor="middle" class="t-strong">Çar</text>
+          </g>
+          <g data-day="4">
+            <path d="M156.75 190V173.4Q156.75 169.4 160.75 169.4H179.25Q183.25 169.4 183.25 173.4V190Z" class="bar-daily"/>
+            <text x="170" y="208" text-anchor="middle" class="t-strong">Per</text>
+          </g>
+          <g data-day="5">
+            <path d="M204.75 190V173.4Q204.75 169.4 208.75 169.4H227.25Q231.25 169.4 231.25 173.4V190Z" class="bar-daily"/>
+            <text x="218" y="208" text-anchor="middle" class="t-strong">Cum</text>
+          </g>
+          <g data-day="6">
+            <path d="M252.75 190V173.4Q252.75 169.4 256.75 169.4H275.25Q279.25 169.4 279.25 173.4V190Z" class="bar-daily"/>
+            <text x="266" y="208" text-anchor="middle" class="t-strong">Cmt</text>
+          </g>
+          <g data-day="7">
+            <path d="M300.75 190V173.4Q300.75 169.4 304.75 169.4H323.25Q327.25 169.4 327.25 173.4V190Z" class="bar-daily"/>
+            <text x="314" y="208" text-anchor="middle" class="t-strong">Paz</text>
+          </g>
+        </g>
+        <text x="170" y="240" text-anchor="middle" class="wk-eq" data-total>Haftalık toplam açık iki satırda da aynı</text>
+      </svg>
+      <figcaption>Aynı haftalık açık, iki farklı dağılım. Çubuk, o gün verilen kalori açığı.<span class="fig-src">Şematik çizim. Kısıtlama günü ihtiyacın ~%20'sini yersin, açık o günde toplanır. Günlük satır aynı toplamı yedi güne eşit böler. Çalışmada iki grubun haftalık açık hedefi aynıydı, kaynak <a href="#ref-8" onclick="savePos(this)">8</a></span></figcaption>
+    </figure>
   </section>
 
   <div class="divider"></div>
@@ -566,8 +576,12 @@
 
       <h3 class="sub-heading" id="h16">4:3'ün kendi kanıtı<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
 
-      <div class="experiment">
-        <div class="experiment-title"><span class="proto">4:3</span>Catenacci ve ark., 2025 · Annals of Internal Medicine <a href="#ref-8" class="ref" onclick="savePos(this)">8</a></div>
+      <div class="experiment experiment-open">
+        <div class="exp-summary">
+          <div class="exp-meta"><span class="proto">4:3</span>165 kişi · 12 ay</div>
+          <div class="exp-source">Catenacci ve ark., 2025 · Annals of Internal Medicine <a href="#ref-8" class="ref" onclick="savePos(this)">8</a></div>
+          <div class="exp-big"><strong>%7,6</strong><span>kilo kaybı, günlük kısıtlamada %5,0</span></div>
+        </div>
         <p>165 fazla kilolu ya da obez yetişkin 12 ay boyunca izlendi. İki grubun haftalık kalori açığı hedefi aynıydı. Bir grup her gün biraz az yedi, öteki haftada 3 gün ihtiyacının %20'sini yedi ve 4 gün normal beslendi. İki gruba da aynı yoğun destek verildi: grup görüşmeleri, beslenme eğitimi ve haftada 300 dakika egzersiz hedefi.</p>
         <p>12 ayın sonunda 4:3 grubu vücut ağırlığının ortalama <strong>%7,6</strong>'sını, günlük kısıtlama grubu <strong>%5,0</strong>'ını kaybetti. Fark <strong>2,89 kg</strong> (P=0,040). Araştırmacılar farkı metabolizmaya değil uyuma bağlıyor: iki grup da hedeflenen açığın altında kaldı, ama 4:3 grubu hedefe daha çok yaklaştı.</p>
         <p class="means"><strong>4:3 için anlamı:</strong> doğrudan kanıt bu. Fark gerçek ama mütevazı, tek bir çalışmadan geliyor ve katılımcılar yoğun destek aldı. Destek olmadan aynı sonucun çıkıp çıkmayacağı bilinmiyor.</p>
@@ -590,35 +604,60 @@
 
       <p>5:2 ve gün aşırı oruç, 4:3 ile aynı fikre dayanıyor: belirli günlerde sıkı, diğer günlerde serbest. Bu yüzden sonuçları 4:3'ün nasıl işleyebileceğine dair ipucu verir. Ama birebir aktarılamaz, çünkü kısıtlama günlerinin sayısı ve o günlerde yenen miktar farklı.</p>
 
-      <div class="experiment">
-        <div class="experiment-title"><span class="proto">5:2</span>Harvie ve ark., 2011 · International Journal of Obesity <a href="#ref-2" class="ref" onclick="savePos(this)">2</a></div>
+      <details class="experiment">
+        <summary class="exp-summary">
+          <div class="exp-meta"><span class="proto">5:2</span>107 kadın · 6 ay</div>
+          <div class="exp-source">Harvie ve ark., 2011 · International Journal of Obesity <a href="#ref-2" class="ref" onclick="savePos(this)">2</a></div>
+          <div class="exp-big"><strong>6,4 kg</strong><span>kilo kaybı, günlük kısıtlamada 5,6 kg</span></div>
+          <span class="exp-toggle"><span class="exp-toggle-text">Ayrıntı</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </summary>
         <p>107 fazla kilolu kadın 6 ay izlendi. Bir grup haftada 2 gün yaklaşık 540 kcal yedi, öteki her gün biraz az. İki grubun toplam kalori kısıtlaması aynıydı. Kilo kaybı benzer çıktı: 5:2 grubunda <strong>6,4 kg</strong>, günlük kısıtlamada <strong>5,6 kg</strong>, fark anlamlı değil. <span class="term">İnsülin direnci<span class="term-tip">Hücrelerin insüline zayıf yanıt vermesi. Beden kan şekerini düşürmek için daha fazla insülin salgılamak zorunda kalır.</span></span> 5:2 grubunda biraz daha fazla azaldı (P=0,04), araştırmacılar bu farkı küçük buldu.</p>
         <p class="means"><strong>4:3 için anlamı:</strong> haftalık toplam kısıtlama aynı olduğunda kilo kaybı da büyük ölçüde aynı. Aralıklı düzenin kendine özgü bir üstünlüğü varsa küçük.</p>
-      </div>
+      </details>
 
-      <div class="experiment">
-        <div class="experiment-title"><span class="proto">5:2, düşük karbonhidrat</span>Harvie ve ark., 2013 · British Journal of Nutrition <a href="#ref-3" class="ref" onclick="savePos(this)">3</a></div>
+      <details class="experiment">
+        <summary class="exp-summary">
+          <div class="exp-meta"><span class="proto">5:2, düşük karbonhidrat</span>115 kadın · 3 ay</div>
+          <div class="exp-source">Harvie ve ark., 2013 · British Journal of Nutrition <a href="#ref-3" class="ref" onclick="savePos(this)">3</a></div>
+          <div class="exp-big"><strong>3,7 kg</strong><span>yağ kaybı, günlük kısıtlamada 2,0 kg</span></div>
+          <span class="exp-toggle"><span class="exp-toggle-text">Ayrıntı</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </summary>
         <p>115 fazla kilolu kadın 3 ay izlendi. Aralıklı gruplar haftada 2 gün yaklaşık 600-650 kcal yedi ve o günlerde karbonhidratı 40 gramın altında tuttu. Karşı grup her gün yaklaşık 1430 kcal yedi. Yağ kaybı aralıklı grupta <strong>3,7 kg</strong>, günlük kısıtlamada <strong>2,0 kg</strong> oldu (P=0,007). İnsülin direnci de aralıklı grupta daha çok azaldı.</p>
         <p class="means"><strong>4:3 için anlamı:</strong> kısıtlama günlerinin düşük karbonhidratlı olması da sonuca katkı yapmış olabilir. Hangisinin ne kadar katkı yaptığı bu çalışmadan ayrılamıyor.</p>
-      </div>
+      </details>
 
-      <div class="experiment">
-        <div class="experiment-title"><span class="proto">Gün aşırı, sıfır kalori</span>Heilbronn ve ark., 2005 · American Journal of Clinical Nutrition <a href="#ref-1" class="ref" onclick="savePos(this)">1</a></div>
+      <details class="experiment">
+        <summary class="exp-summary">
+          <div class="exp-meta"><span class="proto">Gün aşırı, sıfır kalori</span>16 kişi · 22 gün</div>
+          <div class="exp-source">Heilbronn ve ark., 2005 · American Journal of Clinical Nutrition <a href="#ref-1" class="ref" onclick="savePos(this)">1</a></div>
+          <div class="exp-big"><strong>%57</strong><span>açlık insülininde düşüş, karşılaştırma grubu yok</span></div>
+          <span class="exp-toggle"><span class="exp-toggle-text">Ayrıntı</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </summary>
         <p>16 normal kilolu yetişkin 22 gün boyunca bir gün hiç yemedi, ertesi gün serbest yedi. Karşılaştırma grubu yoktu. Açlık insülini <strong>%57</strong> düştü (P&lt;0,001), yağ yakımı günde 15 gramdan fazla arttı, dinlenme metabolizması anlamlı biçimde değişmedi. Ama açlık hissi ilk günden yükseldi ve deneme boyunca düşmedi.</p>
         <p class="means"><strong>4:3 için anlamı:</strong> kısıtlama gününü tamamen boş geçirmek zor. 4:3'teki küçük öğünlerin gerekçesi bu.</p>
-      </div>
+      </details>
 
-      <div class="experiment">
-        <div class="experiment-title"><span class="proto">Gün aşırı, %25 enerji</span>Varady ve ark., 2013 · Nutrition Journal <a href="#ref-4" class="ref" onclick="savePos(this)">4</a></div>
+      <details class="experiment">
+        <summary class="exp-summary">
+          <div class="exp-meta"><span class="proto">Gün aşırı, %25 enerji</span>32 kişi · 12 hafta</div>
+          <div class="exp-source">Varady ve ark., 2013 · Nutrition Journal <a href="#ref-4" class="ref" onclick="savePos(this)">4</a></div>
+          <div class="exp-big"><strong>5,2 kg</strong><span>kilo kaybı, 3,6 kg'ı yağ, diyetsiz grupla karşılaştırıldı</span></div>
+          <span class="exp-toggle"><span class="exp-toggle-text">Ayrıntı</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </summary>
         <p>32 normal ya da fazla kilolu yetişkin 12 hafta izlendi ve hiç diyet yapmayan bir grupla karşılaştırıldı. Kısıtlama günlerinde ihtiyacın %25'i yendi, 4:3'teki küçük öğünlere yakın bir miktar. Ortalama <strong>5,2 kg</strong> verildi, bunun 3,6 kg'ı yağdı. Yağsız kütle (kas, kemik ve su toplamı) değişmedi, trigliserit (kandaki yağ) %20 düştü.</p>
         <p class="means"><strong>4:3 için anlamı:</strong> küçük öğünlü kısıtlama günleriyle yağsız kütleyi koruyarak yağ kaybı mümkün. Ama günlük diyetle değil diyetsiz bir grupla karşılaştırıldığı için "daha iyi" olduğunu göstermez.</p>
-      </div>
+      </details>
 
-      <div class="experiment">
-        <div class="experiment-title"><span class="proto">Gün aşırı, 1 yıl</span>Trepanowski ve ark., 2017 · JAMA Internal Medicine <a href="#ref-5" class="ref" onclick="savePos(this)">5</a></div>
+      <details class="experiment">
+        <summary class="exp-summary">
+          <div class="exp-meta"><span class="proto">Gün aşırı, 1 yıl</span>100 kişi · 12 ay</div>
+          <div class="exp-source">Trepanowski ve ark., 2017 · JAMA Internal Medicine <a href="#ref-5" class="ref" onclick="savePos(this)">5</a></div>
+          <div class="exp-big"><strong>%38</strong><span>çalışmayı bıraktı, günlük kısıtlamada %29</span></div>
+          <span class="exp-toggle"><span class="exp-toggle-text">Ayrıntı</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </summary>
         <p>100 obez yetişkin üç gruba ayrıldı: gün aşırı oruç, her gün biraz az yemek ve diyet yapmayan kontrol. Bir yılın sonunda iki diyet grubu benzer miktarda kilo vermişti. Araştırmacılar gün aşırı orucun günlük kısıtlamadan üstün olmadığı sonucuna vardı. Çalışmayı bırakanlar en çok gün aşırı oruç grubundaydı: <strong>%38</strong>, günlük kısıtlamada <strong>%29</strong>.</p>
         <p class="means"><strong>4:3 için anlamı:</strong> aralıklı bir düzen kendiliğinden daha iyi sonuç vermiyor. Kısıtlama günleri sıklaştıkça bırakmak da kolaylaşabiliyor.</p>
-      </div>
+      </details>
 
       <h3 class="sub-heading" id="h18">Bütün tablo<button class="heading-share" type="button" aria-label="Bu bölümü paylaş" onclick="openShareSection(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></h3>
 
@@ -634,52 +673,52 @@
 
       <p>4:3'ü en çok sorulan diğer yöntemlerle karşılaştıralım. Son satır araştırma sonucu, üstündeki satırlar ise protokollerin ne gerektirdiğine dair bir değerlendirme.</p>
 
-      <div style="overflow-x: auto; margin: 1.5rem 0; border-radius: 8px;">
-        <table class="compare-table" style="min-width: 640px; margin: 0;">
-          <thead>
-            <tr>
-              <th></th>
-              <th>4:3</th>
-              <th>5:2</th>
-              <th>16:8</th>
-              <th>Günlük kısıtlama</th>
+      <div class="compare-wrap">
+        <table class="compare-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader"><span class="sr-only">Özellik</span></th>
+              <th role="columnheader">4:3</th>
+              <th role="columnheader">5:2</th>
+              <th role="columnheader">16:8</th>
+              <th role="columnheader">Günlük kısıtlama</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><strong>Ne yapıyorsun?</strong></td>
-              <td>Haftada 3 gün ihtiyacın ~%20'si</td>
-              <td>Haftada 2 gün ~500-600 kcal</td>
-              <td>Her gün 8 saat içinde ye</td>
-              <td>Her gün biraz daha az ye</td>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <td role="rowheader"><strong>Ne yapıyorsun?</strong></td>
+              <td role="cell" data-label="Ne yapıyorsun?">Haftada 3 gün ihtiyacın ~%20'si</td>
+              <td role="cell" data-label="Ne yapıyorsun?">Haftada 2 gün ~500-600 kcal</td>
+              <td role="cell" data-label="Ne yapıyorsun?">Her gün 8 saat içinde ye</td>
+              <td role="cell" data-label="Ne yapıyorsun?">Her gün biraz daha az ye</td>
             </tr>
-            <tr>
-              <td><strong>Kalori saymak</strong></td>
-              <td>Yalnız kısıtlama günlerinde</td>
-              <td>Yalnız kısıtlama günlerinde</td>
-              <td>Gerekmez</td>
-              <td>Her gün</td>
+            <tr role="row">
+              <td role="rowheader"><strong>Kalori saymak</strong></td>
+              <td role="cell" data-label="Kalori saymak">Yalnız kısıtlama günlerinde</td>
+              <td role="cell" data-label="Kalori saymak">Yalnız kısıtlama günlerinde</td>
+              <td role="cell" data-label="Kalori saymak">Gerekmez</td>
+              <td role="cell" data-label="Kalori saymak">Her gün</td>
             </tr>
-            <tr>
-              <td><strong>Esneklik</strong></td>
-              <td>Normal günler serbest</td>
-              <td>Normal günler serbest</td>
-              <td>Yeme saatleri sabit</td>
-              <td>Her öğün kontrollü</td>
+            <tr role="row">
+              <td role="rowheader"><strong>Esneklik</strong></td>
+              <td role="cell" data-label="Esneklik">Normal günler serbest</td>
+              <td role="cell" data-label="Esneklik">Normal günler serbest</td>
+              <td role="cell" data-label="Esneklik">Yeme saatleri sabit</td>
+              <td role="cell" data-label="Esneklik">Her öğün kontrollü</td>
             </tr>
-            <tr>
-              <td><strong>Zorluk</strong></td>
-              <td>Orta-ileri</td>
-              <td>Orta</td>
-              <td>Kolay</td>
-              <td>Orta, sürekli dikkat ister</td>
+            <tr role="row">
+              <td role="rowheader"><strong>Zorluk</strong></td>
+              <td role="cell" data-label="Zorluk">Orta-ileri</td>
+              <td role="cell" data-label="Zorluk">Orta</td>
+              <td role="cell" data-label="Zorluk">Kolay</td>
+              <td role="cell" data-label="Zorluk">Orta, sürekli dikkat ister</td>
             </tr>
-            <tr>
-              <td><strong>Günlük kısıtlamaya karşı kilo kaybı</strong></td>
-              <td>12 ayda 2,89 kg fazla, tek çalışma<a href="#ref-8" class="ref" onclick="savePos(this)">8</a></td>
-              <td>6 ayda benzer<a href="#ref-2" class="ref" onclick="savePos(this)">2</a></td>
-              <td><a href="guide-intermittent-16-8.html">16:8 rehberinde</a></td>
-              <td>Karşılaştırma ölçütü</td>
+            <tr role="row">
+              <td role="rowheader"><strong>Günlük kısıtlamaya karşı kilo kaybı</strong></td>
+              <td role="cell" data-label="Günlük kısıtlamaya karşı kilo kaybı">12 ayda 2,89 kg fazla, tek çalışma<a href="#ref-8" class="ref" onclick="savePos(this)">8</a></td>
+              <td role="cell" data-label="Günlük kısıtlamaya karşı kilo kaybı">6 ayda benzer<a href="#ref-2" class="ref" onclick="savePos(this)">2</a></td>
+              <td role="cell" data-label="Günlük kısıtlamaya karşı kilo kaybı"><a href="guide-intermittent-16-8.html">16:8 rehberinde</a></td>
+              <td role="cell" data-label="Günlük kısıtlamaya karşı kilo kaybı">Karşılaştırma ölçütü</td>
             </tr>
           </tbody>
         </table>
