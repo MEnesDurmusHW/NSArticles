@@ -16,7 +16,7 @@ Python 3.14 için `av` ve `onnxruntime` paketlerinin Intel Mac tekerleği yok, b
 ## 1. Kayıt
 
 1. Chrome'da `scripts/voice/recorder.html` dosyasını aç (`?lang=en` ile İngilizce başlar; üstteki seçimle de değişir). Gerekirse `python3 -m http.server` ile `http://localhost:8000/scripts/voice/recorder.html`.
-2. "Kayıt klasörünü seç" ile `.tmp/voice/raw/` klasörünü bir kez seç. Her satır `raw/{lang}/{id}.webm` olarak yazılır, yeniden alınca üzerine yazılır. Klasör seçmezsen (ya da tarayıcı desteklemiyorsa) her kayıt `{id}.webm` olarak indirilir; dosyaları elle `.tmp/voice/raw/{lang}/` içine taşı.
+2. Kayıtlar tarayıcıda (IndexedDB, anahtar `{lang}/{id}`) tutulur; sayfa yenilense de kaybolmaz, yeniden alınan satır eskisinin üstüne yazılır. Hiçbir kayıt kendiliğinden inmez. Bitince "Kayıtları indir (N/27)" ile o dilin kayıtlarını tek `voice-{lang}.zip` olarak indir (içinde `{lang}/{id}.webm`; eksik satır varsa ekran kaç tane eksik olduğunu söyler). Satırdaki "indir" bağlantısı tek kaydı indirir, "Kayıtları temizle" (onaylı) seçili dilin kayıtlarını siler. İsteğe bağlı: "Klasöre de yaz" ile bir klasör seçersen kayıtlar ayrıca `{klasör}/{lang}/{id}.webm` olarak da yazılır.
 3. Kısayollar: **Boşluk** başlat/durdur, **R** sil ve yeniden al, **P** dinle, **Enter** / **→** sonraki, **←** önceki.
 4. İlk açılışta ipuçları kutusu çıkar (sessiz oda, mikrofona bir karış, seviye testi). Tepe seviyesi yaklaşık -12 ile -6 dBFS olsun; çubuk kırmızıya varırsa ekran "kırpılıyor" uyarısı verir.
 
@@ -25,6 +25,8 @@ Python 3.14 için `av` ve `onnxruntime` paketlerinin Intel Mac tekerleği yok, b
 ```
 /Users/muhammedenesdurmus/Desktop/NS/NSArticles/.tmp/voice-venv/bin/python /Users/muhammedenesdurmus/Desktop/NS/NSArticles/scripts/voice/process.py --lang tr
 ```
+
+Kayıt ekranından indirdiğin zip varsa komut önce onu `.tmp/voice/raw/{lang}/` altına açar: `~/Downloads/voice-{lang}.zip` varsa kendiliğinden bulur, başka yerdeyse `--zip /yol/voice-tr.zip` ver.
 
 Her ham kayıt için: highpass 80 Hz, gürültü azaltma (`afftdn`), baş/sondaki sessizliği kırpıp 120 ms pay, iki geçişli loudnorm (-16 LUFS, mono), AAC m4a. Sonra Whisper (`small`) kelime zamanlarını çıkarır ve senaryo kelimeleriyle hizalar; altyazı senaryo metnini gösterir.
 

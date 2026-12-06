@@ -219,8 +219,24 @@ def find_raw(raw_dir, lid):
     return None
 
 
+def extract_zip(zip_path, raw_dir):
+    """Zip içindeki ses dosyalarını raw_dir altına düz (yalnız dosya adıyla) açar; yol gezintisi yok."""
+    import zipfile
+    os.makedirs(raw_dir, exist_ok=True)
+    n = 0
+    with zipfile.ZipFile(zip_path) as z:
+        for info in z.infolist():
+            name = os.path.basename(info.filename)
+            if info.is_dir() or not name or name.rsplit('.', 1)[-1].lower() not in RAW_EXT:
+                continue
+            with z.open(info) as src, open(os.path.join(raw_dir, name), 'wb') as dst:
+                dst.write(src.read())
+            n += 1
+    print('Zip açıldı: %d kayıt -> %s' % (n, raw_dir))
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap =argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--lang', required=True, choices=['tr', 'en'])
     ap.add_argument('--video', default='4-3')
     ap.add_argument('--raw', help='Ham kayıt klasörü (varsayılan .tmp/voice/raw/{lang})')
@@ -228,9 +244,19 @@ def main():
     ap.add_argument('--model', default='small')
     ap.add_argument('--only', help='Virgülle ayrılmış satır id\'leri')
     ap.add_argument('--force', action='store_true', help='Önbelleği yok say')
+    ap.add_argument('--zip', help='Kayıt ekranının indirdiği voice-{lang}.zip; önce ham klasöre açılır. Verilmezse ~/Downloads/voice-{lang}.zip varsa o kullanılır')
     args = ap.parse_args()
 
-    narr = os.path.join(ROOT, 'assets', 'video', args.video, 'narration.%s.js' % args.lang)
+    zip_path = args.zip
+    if not zip_path:
+        cand = os.path.join(os.path.expanduser('~'), 'Downloads', 'voice-%s.zip' % args.lang)
+        if os.path.isfile(cand):
+            zip_path = cand
+            print('Zip bulundu: %s' % cand)
+    if zip_path:
+        extract_zip(zip_path, args.raw or os.path.join(TMP, 'voice', 'raw', args.lang))
+
+    narr =os.path.join(ROOT, 'assets', 'video', args.video, 'narration.%s.js' % args.lang)
     lines = load_narration(narr)
     raw_dir = args.raw or os.path.join(TMP, 'voice', 'raw', args.lang)
     out_root = os.path.abspath(args.out) if args.out else os.path.join(ROOT, 'assets', 'video', args.video)
