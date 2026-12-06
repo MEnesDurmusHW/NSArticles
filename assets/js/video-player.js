@@ -60,7 +60,7 @@
       });
     });
 
-    function fmtNum(v, dec, pre) { return (pre || '') + v.toFixed(dec).replace('.', t.decimal); }
+    function fmtNum(v, dec, pre, suf) { return (pre || '') + v.toFixed(dec).replace('.', t.decimal) + (suf || ''); }
     function fmtTime(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
     function fmtDur(totalMs) {
       var s = Math.round(totalMs / 1000);
@@ -139,22 +139,22 @@
     }
     function activateCounter(n, instant) {
       if (!n.hasAttribute('data-count')) return;
-      var c = { el: n, to: parseFloat(n.getAttribute('data-to')), dec: +n.getAttribute('data-dec') || 0, pre: n.getAttribute('data-pre') || '', start: T, dur: 1200 };
+      var c = { el: n, to: parseFloat(n.getAttribute('data-to')), dec: +n.getAttribute('data-dec') || 0, pre: n.getAttribute('data-pre') || '', suf: n.getAttribute('data-suf') || '', start: T, dur: 1200 };
       counters = counters.filter(function (x) { return x.el !== n; });
-      if (instant || reduce.matches || !playing) { n.textContent = fmtNum(c.to, c.dec, c.pre); return; }
-      n.textContent = fmtNum(0, c.dec, c.pre);
+      if (instant || reduce.matches || !playing) { n.textContent = fmtNum(c.to, c.dec, c.pre, c.suf); return; }
+      n.textContent = fmtNum(0, c.dec, c.pre, c.suf);
       counters.push(c);
     }
     function resetCounter(n) {
       if (!n.hasAttribute('data-count')) return;
       counters = counters.filter(function (x) { return x.el !== n; });
-      n.textContent = fmtNum(parseFloat(n.getAttribute('data-to')), +n.getAttribute('data-dec') || 0, n.getAttribute('data-pre') || '');
+      n.textContent = fmtNum(parseFloat(n.getAttribute('data-to')), +n.getAttribute('data-dec') || 0, n.getAttribute('data-pre') || '', n.getAttribute('data-suf') || '');
     }
     function tickCounters() {
       for (var i = counters.length - 1; i >= 0; i--) {
         var c = counters[i], p = Math.min(1, Math.max(0, (T - c.start) / c.dur));
         var e = 1 - Math.pow(1 - p, 3);
-        c.el.textContent = fmtNum(c.to * e, c.dec, c.pre);
+        c.el.textContent = fmtNum(c.to * e, c.dec, c.pre, c.suf);
         if (p >= 1) counters.splice(i, 1);
       }
     }
