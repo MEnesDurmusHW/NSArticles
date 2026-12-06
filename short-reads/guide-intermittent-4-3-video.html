@@ -182,6 +182,17 @@
   .track .tf.o { background: var(--bg); border: 1.5px solid var(--text-dim); border-right-width: 1.5px; }
   .track .goal { position: absolute; top: -1.2cqmin; bottom: -1.2cqmin; left: 100%; border-left: 2px dashed var(--text-dim); }
   .track-wrap { padding-right: 0; position: relative; margin-right: 2px; }
+  .wash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 62%); }
+  .why { position: relative; display: grid; width: 100%; }
+  .why > * { grid-area: 1 / 1; min-width: 0; }
+  .why-q { display: flex; flex-direction: column; gap: 2.4cqmin; align-self: center; transition: opacity calc(0.45s * var(--k)) ease, transform calc(0.6s * var(--k)) var(--ease-out); }
+  .why-q.out { opacity: 0 !important; transform: translateY(-3cqmin) scale(0.97) !important; }
+  .why-qh { font-family: var(--serif); font-weight: 700; font-size: 11.5cqmin; line-height: 1.1; margin: 0; letter-spacing: -0.015em; max-width: 14em; }
+  .why-a { display: flex; flex-direction: column; gap: 3.2cqmin; align-self: center; }
+  .why-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 5cqmin; align-items: center; }
+  .vs-xl .vs-a, .vs-xl .vs-b { font-size: 12.5cqmin; }
+  .vs-xl .vs-b { font-size: 17cqmin; }
+  .why-st { font-size: 4.8cqmin; max-width: 30em; }
   .tag { font-size: max(12.5px, 2.4cqmin); color: var(--text-dim); margin: 0; }
 
   /* S6 */
@@ -234,6 +245,13 @@
     .day b { font-size: max(12.5px, 3cqmin); }
     .huge { font-size: 21cqmin; }
     .vs-a, .vs-b { font-size: 11cqmin; }
+    .why-qh { font-size: 14cqmin; }
+    .why-top { grid-template-columns: minmax(0, 1fr); gap: 4cqmin; }
+    .vs-xl .vs-a { font-size: 11.5cqmin; }
+    .vs-xl .vs-b { font-size: 15cqmin; }
+    .why-st { font-size: 4.7cqmin; }
+    .why-a { gap: 2.4cqmin; }
+    .why .tracks { gap: 2cqmin; }
     .bar-val { font-size: 8cqmin; }
     .statement { font-size: 6.2cqmin; }
     .closing-3 { font-size: 9.4cqmin; }
@@ -265,6 +283,9 @@
   .prog { display: flex; gap: 3px; margin: 0 4px 2px; }
   .seg { flex-grow: 1; flex-basis: 0; position: relative; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
   .seg::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--text-dim) 32%, transparent); transition: top 0.15s, height 0.15s; }
+  .seg-key::before, .seg-key .seg-fill { top: 5px; height: 9px; }
+  .seg-key::before { background: color-mix(in srgb, var(--accent) 38%, transparent); }
+  .seg-key::after { content: ""; position: absolute; left: 50%; top: -5px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--accent); }
   .seg:hover::before, .seg:focus-visible::before { top: 5px; height: 9px; }
   .seg-fill { position: absolute; left: 0; right: 0; top: 7px; height: 5px; border-radius: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: top 0.15s, height 0.15s; }
   .seg:hover .seg-fill, .seg:focus-visible .seg-fill { top: 5px; height: 9px; }
@@ -332,6 +353,7 @@
         <div class="amb" aria-hidden="true"><i></i><i></i></div>
         <div class="chap" aria-hidden="true"><span class="chap-l"><span class="chap-n" id="chapN">01</span><span class="chap-t" id="chapT">Açılış</span></span><span class="chap-r">NS Articles</span></div>
 
+        <div class="wash" id="wash" aria-hidden="true"></div>
         <div class="scenes" id="scenes">
 
           <!-- 1 Açılış -->
@@ -398,26 +420,35 @@
 
           <!-- 5 Neden -->
           <section class="scene" id="sc-why" aria-label="Neden" hidden>
-            <div class="two">
-              <div class="stack">
-                <p class="kicker" data-at="0">Farkı ne açıklıyor?</p>
-                <div class="vs">
-                  <span class="vs-a" data-at="0" style="--d:1">Metabolizma</span>
-                  <span class="vs-b" data-at="0" style="--d:3">Uyum</span>
-                </div>
+            <div class="why">
+              <div class="why-q" data-at="0" data-until="1">
+                <p class="kicker">Asıl soru</p>
+                <h2 class="why-qh">Neden 4:3 grubu daha çok kilo verdi?</h2>
               </div>
-              <div class="stack">
-                <div class="tracks" data-at="1" role="img" aria-label="Şematik çizim: iki grup da hedeflenen açığa ulaşamadı, 4:3 grubu hedefe daha çok yaklaştı.">
-                  <div>
-                    <p class="track-lab">4:3 grubu</p>
-                    <div class="track-wrap"><div class="track"><div class="tf grow-x" data-at="1" style="--p:0.8"></div><span class="goal"></span></div></div>
+              <div class="why-a">
+                <div class="why-top">
+                  <div class="stack">
+                    <p class="kicker" data-at="1">Cevap</p>
+                    <div class="vs vs-xl">
+                      <span class="vs-a" data-at="1" style="--d:1">Metabolizma</span>
+                      <span class="vs-b" data-at="1" style="--d:5">Uyum</span>
+                    </div>
                   </div>
-                  <div>
-                    <p class="track-lab">Her gün kısıtlama</p>
-                    <div class="track-wrap"><div class="track"><div class="tf o grow-x" data-at="1" style="--p:0.6;--d:2"></div><span class="goal"></span></div></div>
+                  <div class="stack">
+                    <div class="tracks" data-at="2" role="img" aria-label="Şematik çizim: iki grup da hedeflenen açığın altında kaldı, 4:3 grubu hedefe daha çok yaklaştı.">
+                      <div>
+                        <p class="track-lab">4:3 grubu</p>
+                        <div class="track-wrap"><div class="track"><div class="tf grow-x" data-at="2" style="--p:0.8"></div><span class="goal"></span></div></div>
+                      </div>
+                      <div>
+                        <p class="track-lab">Her gün kısıtlama</p>
+                        <div class="track-wrap"><div class="track"><div class="tf o grow-x" data-at="2" style="--p:0.6;--d:2"></div><span class="goal"></span></div></div>
+                      </div>
+                    </div>
+                    <p class="tag" data-at="2" style="--d:3">Şematik. Kesikli çizgi: hedeflenen açık.</p>
                   </div>
                 </div>
-                <p class="tag" data-at="1" style="--d:3">Şematik çizim. Kesikli çizgi: hedeflenen açık.</p>
+                <p class="statement why-st" data-at="3">Büyük ihtimalle davranışsal: haftada 3 gün sıkı, 4 gün rahat olmak, bazı kişiler için <em>her gün dikkat etmekten daha kolay.</em></p>
               </div>
             </div>
           </section>
@@ -458,8 +489,9 @@
           <section class="scene" id="sc-end" aria-label="Kapanış" hidden>
             <div class="stack center">
               <p class="closing-3" data-at="0">Aynı açık, <em>iki farklı dağılım.</em></p>
-              <p class="lede" data-at="1">Uzun vadede işe yarayan, sürdürebildiğin düzen.</p>
-              <div class="actions" data-at="1" style="--d:2">
+              <p class="statement" data-at="1">Fark yöntemde değil, <em>sürdürebilmekte.</em></p>
+              <p class="lede" data-at="2">Uzun vadede işe yarayan, sürdürebildiğin düzen.</p>
+              <div class="actions" data-at="2" style="--d:2">
                 <a class="btn primary" href="guide-intermittent-4-3.html">Rehberin tamamını oku</a>
                 <button class="btn ghost" type="button" data-act="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Baştan izle</button>
               </div>
@@ -538,9 +570,11 @@
       L('Sonunda 4:3 grubu kilosunun yüzde 7,6\'sını verdi, her gün kısıtlayan grup yüzde 5,0\'ını.', 5600),
       L('Fark 2,89 kilo.', 3000)
     ] },
-    { id: 'why', title: 'Neden', enter: 'cascade', exit: 'slide', lines: [
-      L('Araştırmacılar farkı metabolizmaya değil, uyuma bağlıyor.'),
-      L('İki grup da hedeflenen açığın altında kaldı, ama 4:3 grubu hedefe daha çok yaklaştı.', 5600)
+    { id: 'why', title: 'Neden', enter: 'burst', exit: 'slide', key: true, lines: [
+      L('Peki neden 4:3 grubu daha çok kilo verdi?', 4350),
+      L('Araştırmacılar farkı metabolizmaya değil, uyuma bağlıyor.', 4000),
+      L('İki grup da hedeflenen açığın altında kaldı, ama 4:3 grubu hedefe daha çok yaklaştı.', 5000),
+      L('Büyük ihtimalle sebep davranışsal: haftada 3 gün sıkı, 4 gün rahat olmak, bazı kişiler için her gün dikkat etmekten daha kolay.', 5650)
     ] },
     { id: 'meta', title: 'Meta-analiz', enter: 'cascade', exit: 'slide', lines: [
       L('Aralıklı ve sürekli kısıtlamayı karşılaştıran 11 çalışmayı bir araya getiren bir meta-analiz var.', 6000),
@@ -555,6 +589,7 @@
     ] },
     { id: 'end', title: 'Kapanış', enter: 'cascade', exit: 'fade', lines: [
       L('Aynı açık, iki farklı dağılım.', 3200),
+      L('Fark yöntemde değil, sürdürebilmekte.', 3600),
       L('Uzun vadede işe yarayan, sürdürebildiğin düzen.', 4200)
     ] }
   ];
@@ -622,6 +657,7 @@
     b.setAttribute('aria-label', 'Sahne ' + (i + 1) + ': ' + s.title);
     b.title = (i + 1) + '. ' + s.title;
     b.innerHTML = '<span class="seg-fill"></span>';
+    if (s.key) { b.classList.add('seg-key'); b.title += ' (ana sonuç)'; }
     b.addEventListener('click', function (e) {
       var r = b.getBoundingClientRect();
       var f = e.detail === 0 ? 0 : Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
@@ -636,6 +672,7 @@
   function setStep(sc, step, instant, outer) {
     var el = sc.el;
     if (instant && !outer) el.classList.add('noanim');
+    $$('[data-until]', el).forEach(function (n) { n.classList.toggle('out', +n.getAttribute('data-until') <= step); });
     $$('[data-at]', el).forEach(function (n) {
       var at = +n.getAttribute('data-at');
       var show = at <= step;
@@ -672,6 +709,7 @@
     sc.el.hidden = true;
     sc.el.classList.add('noanim');
     $$('[data-at].in', sc.el).forEach(function (n) { n.classList.remove('in'); resetCounter(n); });
+    $$('[data-until].out', sc.el).forEach(function (n) { n.classList.remove('out'); });
     $$('[data-flip]', sc.el).forEach(function (n) { n.style.visibility = ''; n.classList.remove('flip-live'); });
     void sc.el.offsetWidth;
     sc.el.classList.remove('noanim');
@@ -739,6 +777,12 @@
       a.onfinish = a.oncancel = function () { n.classList.remove('flip-live'); };
     });
     setTimeout(function () { el.classList.remove('entering'); }, 1100);
+    // doruk sahnesi: aksan dalgası + yakınlaşarak giriş (yalnız opacity/transform)
+    if (animate && sc.enter === 'burst') {
+      el.animate([{ opacity: 0, transform: 'scale(0.93)' }, { opacity: 1, transform: 'none' }], { duration: Math.round(900 * TEMPO), easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+      var wash = $('#wash');
+      if (wash) wash.animate([{ opacity: 0, transform: 'scale(0.6)' }, { opacity: 1, transform: 'scale(1)', offset: 0.35 }, { opacity: 0, transform: 'scale(1.25)' }], { duration: Math.round(1700 * TEMPO), easing: 'ease-out' });
+    }
     setChapter(sc, !!prev && animate);
   }
 
