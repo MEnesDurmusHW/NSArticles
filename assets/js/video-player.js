@@ -69,12 +69,21 @@
 
     /* ---------------- Zaman çizelgesi ---------------- */
     var lines = [], total = 0;
+    /* Sesli satırlarda boşluklar (ms): sahne başında ses öncesi, cümleler arası, sahne sonunda geçiş öncesi */
+    var AUDIO_PRE = opts.audioPre != null ? opts.audioPre : 650;
+    var AUDIO_GAP = opts.audioGap != null ? opts.audioGap : 700;
+    var AUDIO_SCENE_GAP = opts.audioSceneGap != null ? opts.audioSceneGap : 1200;
     function layout() {
       var tt = 0; lines.length = 0;
       SCENES.forEach(function (s, si) {
         s.index = si; s.start = tt;
         s.el = $('#sc-' + s.id);
-        s.lines.forEach(function (l, li) { l.sceneObj = s; l.i = li; l.idx = lines.length; l.start = tt; tt += l.ms; l.end = tt; lines.push(l); });
+        s.lines.forEach(function (l, li) {
+          l.sceneObj = s; l.i = li; l.idx = lines.length;
+          /* sesli satırda sahne geçişinden sonra kısa nefes: ses sahnenin ilk satırında PRE ms gecikmeli başlar */
+          l.pre = l.audio && li === 0 ? AUDIO_PRE : 0;
+          l.start = tt; tt += l.ms; l.end = tt; lines.push(l);
+        });
         s.end = tt;
       });
       total = tt;
@@ -268,7 +277,7 @@
       var lit;
       if (ln.words && ln.words.length === n) {
         /* kelime zamanları (ms, satır başına göre): kelime t0'da yanar */
-        var rel = T - ln.start;
+        var rel = T - ln.start - (ln.pre || 0);
         lit = 0;
         for (var i = 0; i < n; i++) { if (ln.words[i].t0 <= rel) lit = i + 1; else break; }
       } else {
@@ -294,12 +303,24 @@
     function startAudio(ln) {
       if (!ln.audio) { try { audio.pause(); } catch (e) {} return; }
       if (audio.getAttribute('data-src') !== ln.audio) { audio.src = ln.audio; audio.setAttribute('data-src', ln.audio); }
-      try { audio.currentTime = 0; } catch (e) {}
-      if (playing) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+      try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+      ln.audioDone = false;
+      if (playing && !ln.pre) playAudio();
+    }
+    function playAudio() { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+    /* Duraklatma ya da ileri sarmadan sonra sesi zaman çizelgesindeki yerine getirir */
+    function syncAudio() {
+      var ln = lines[cur]; if (!ln || !ln.audio) return;
+      var at = (T - ln.start - ln.pre) / 1000;
+      if (at < 0) { try { audio.currentTime = 0; } catch (e) {} ln.audioDone = false; return; }
+      if (isFinite(audio.duration) && at >= audio.duration) { ln.audioDone = true; return; }
+      try { audio.currentTime = at; } catch (e) {}
+      ln.audioDone = false; playAudio();
     }
     function applyDuration(ln, sec) {
       if (!isFinite(sec) || sec <= 0) return;
-      var ms = Math.ceil(sec * 1000) + 350;
+      var last = ln.sceneObj && ln.i === ln.sceneObj.lines.length - 1;
+      var ms = (ln.pre || 0) + Math.ceil(sec * 1000) + (last ? AUDIO_SCENE_GAP : AUDIO_GAP);
       if (ln.ms === ms) return;
       var keep = lines[cur], off = keep ? T - keep.start : 0;
       ln.ms = ms;
@@ -311,7 +332,8 @@
       var ln = lines[cur];
       if (ln && ln.audio) applyDuration(ln, audio.duration);
     });
-    audio.addEventListener('ended', function () { var ln = lines[cur]; if (ln && ln.audio) T = ln.end; });
+    /* ses bitince saat kendi akar; satırın kalanı cümle arası boşluk olur */
+    audio.addEventListener('ended', function () { var ln = lines[cur]; if (ln && ln.audio) { ln.audioDone = true; T = Math.max(T, ln.start + ln.pre + audio.duration * 1000); } });
     /* Kayıtlı satırların sürelerini baştan öğren, çizelge ve ilerleme çubuğu doğru olsun */
     lines.forEach(function (ln) {
       if (!ln.audio) return;
@@ -334,8 +356,11 @@
       if (!playing) return;
       var dt = Math.min(80, ts - lastTs); lastTs = ts;
       var ln = lines[cur];
-      if (ln && ln.audio && !audio.paused && audio.readyState > 1) T = ln.start + audio.currentTime * 1000;
-      else T += dt;
+      if (ln && ln.audio && !audio.paused && audio.readyState > 1) T = ln.start + ln.pre + audio.currentTime * 1000;
+      else {
+        T += dt;
+        if (ln && ln.audio && audio.paused && !ln.audioDone && T - ln.start >= ln.pre) playAudio();
+      }
       if (T >= total) { finish(); return; }
       while (cur < lines.length - 1 && T >= lines[cur].end) goLine(cur + 1);
       tickCounters(); updateWords(); updateProgress();
@@ -357,7 +382,7 @@
       setAnimsPlaying(on);
       if (on) {
         lastTs = performance.now(); requestAnimationFrame(frame);
-        var ln = lines[cur]; if (ln && ln.audio) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+        syncAudio();
         showUi();
       } else { try { audio.pause(); } catch (e) {} showUi(true); }
     }
