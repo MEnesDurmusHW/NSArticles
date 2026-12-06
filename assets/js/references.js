@@ -9,11 +9,11 @@
       while (sib) {
         if (seen.has(sib)) break;
         seen.add(sib);
-        if (/^H[234]$/.test(sib.tagName) && /Kaynak|Referencias/i.test(sib.textContent)) {
+        if (/^H[234]$/.test(sib.tagName) && /Kaynak|Referencias|References/i.test(sib.textContent)) {
           return sib;
         }
         var inner = sib.querySelector('h2, h3, h4');
-        if (inner && /Kaynak|Referencias/i.test(inner.textContent)) return inner;
+        if (inner && /Kaynak|Referencias|References/i.test(inner.textContent)) return inner;
         sib = sib.previousElementSibling;
       }
       node = node.parentElement;
@@ -47,7 +47,8 @@
     // used "Kaynaklar" or "Kaynakça" interchangeably; we always render
     // "Kaynakça" (the academic-standard Turkish term for bibliography).
     // Spanish pages (heading "Referencias") keep their own label.
-    var label = /Referencias/i.test(heading.textContent) ? 'Referencias' : 'Kaynakça';
+    // English pages (heading "References") keep their own label too.
+    var label = /Referencias/i.test(heading.textContent) ? 'Referencias' : /References/i.test(heading.textContent) ? 'References' : 'Kaynakça';
 
     var details = document.createElement('details');
     details.className = 'references-collapse';
