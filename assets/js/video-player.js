@@ -307,12 +307,34 @@
       ln.audioDone = false;
       if (playing && !ln.pre) playAudio();
     }
-    function playAudio() { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+    /* reddedilen play() her karede yeniden denenmesin: satır sessiz saatle devam eder */
+    function playAudio() {
+      var ln = lines[cur];
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { if (ln) ln.audioDone = true; });
+    }
+    /* iOS 17+: sessiz mod anahtarı açıkken de anlatım duyulsun */
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    /* Safari/iOS sesi yalnız kullanıcı dokunuşu içinde başlatılan öğede çalar. Ses gecikmeli başlayacaksa
+       öğeyi dokunuş anında sessizce bir kez başlatıp durdururuz; sonraki play() çağrıları izinli olur. */
+    var primed = false, priming = false;
+    function primeAudio() {
+      if (primed) return;
+      primed = true; priming = true; audio.muted = true;
+      var done = function () {
+        var ln = lines[cur];
+        if (!(playing && ln && ln.audio && T - ln.start >= ln.pre)) { try { audio.pause(); audio.currentTime = 0; } catch (e) {} }
+        audio.muted = false; priming = false;
+      };
+      var p = audio.play();
+      if (p && p.then) p.then(done, function () { audio.muted = false; priming = false; primed = false; });
+      else done();
+    }
     /* Duraklatma ya da ileri sarmadan sonra sesi zaman çizelgesindeki yerine getirir */
     function syncAudio() {
       var ln = lines[cur]; if (!ln || !ln.audio) return;
       var at = (T - ln.start - ln.pre) / 1000;
-      if (at < 0) { try { audio.currentTime = 0; } catch (e) {} ln.audioDone = false; return; }
+      if (at < 0) { try { audio.currentTime = 0; } catch (e) {} ln.audioDone = false; primeAudio(); return; }
       if (isFinite(audio.duration) && at >= audio.duration) { ln.audioDone = true; return; }
       try { audio.currentTime = at; } catch (e) {}
       ln.audioDone = false; playAudio();
@@ -356,10 +378,13 @@
       if (!playing) return;
       var dt = Math.min(80, ts - lastTs); lastTs = ts;
       var ln = lines[cur];
-      if (ln && ln.audio && !audio.paused && audio.readyState > 1) T = ln.start + ln.pre + audio.currentTime * 1000;
+      var at = ln && ln.audio && !priming && !audio.paused && audio.readyState > 1 ? ln.start + ln.pre + audio.currentTime * 1000 : -1;
+      /* ses ilerliyorsa saat sesi izler; ses 1,5 sn'den fazla takılırsa saat kendi akar, video donmaz */
+      if (at >= 0 && at > T - 1500) T = at;
+      else if (at >= 0) T += dt;
       else {
         T += dt;
-        if (ln && ln.audio && audio.paused && !ln.audioDone && T - ln.start >= ln.pre) playAudio();
+        if (ln && ln.audio && !priming && audio.paused && !ln.audioDone && T - ln.start >= ln.pre) playAudio();
       }
       if (T >= total) { finish(); return; }
       while (cur < lines.length - 1 && T >= lines[cur].end) goLine(cur + 1);

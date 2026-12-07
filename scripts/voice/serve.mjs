@@ -15,7 +15,17 @@ createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
   try {
     const body = await readFile(join(root, path.endsWith('/') ? path + 'index.html' : path));
-    res.writeHead(200, { 'Content-Type': types[extname(path)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    const head = { 'Content-Type': types[extname(path)] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' };
+    /* Safari ses/video için byte aralığı ister */
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (m) {
+      const start = m[1] ? Number(m[1]) : body.length - Number(m[2]);
+      const end = m[1] && m[2] ? Math.min(Number(m[2]), body.length - 1) : body.length - 1;
+      res.writeHead(206, { ...head, 'Content-Range': `bytes ${start}-${end}/${body.length}`, 'Content-Length': end - start + 1 });
+      res.end(body.subarray(start, end + 1));
+      return;
+    }
+    res.writeHead(200, head);
     res.end(body);
   } catch {
     res.writeHead(404); res.end('404');
@@ -23,5 +33,5 @@ createServer(async (req, res) => {
 }).listen(port, '127.0.0.1', () => {
   const url = `http://localhost:${port}/scripts/voice/recorder.html?lang=${lang}`;
   console.log(`Kayıt ekranı: ${url}\nDurdurmak için Ctrl+C.`);
-  execFile('open', ['-a', 'Google Chrome', url], err => { if (err) console.log('Chrome açılamadı, adresi elle aç.'); });
+  if (!process.argv.includes('--no-open')) execFile('open', ['-a', 'Google Chrome', url], err => { if (err) console.log('Chrome açılamadı, adresi elle aç.'); });
 });
